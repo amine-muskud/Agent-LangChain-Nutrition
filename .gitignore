@@ -1,0 +1,17 @@
+data/
+travail/
+modeles/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+*.gguf
+.streamlit/secrets.toml
+.DS_Store
+.env
+.env.*
+!.env.example

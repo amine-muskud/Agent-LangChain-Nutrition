@@ -1,0 +1,580 @@
+[
+ {
+  "question": "Combien de sel y a-t-il pour 100 g dans « Pecorino Romano AOP » de CARREFOUR FRANCE ?",
+  "type": "valeur",
+  "reponse": "Le Pecorino Romano AOP de Carrefour France contient **4,7 g de sel pour 100 g**.",
+  "valeur": null,
+  "codes": [
+   "3560071012823"
+  ],
+  "trace": [
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Pecorino Romano AOP CARREFOUR FRANCE"
+    },
+    "resultat": "[{\"code\": \"3560071012823\", \"nom\": \"Pecorino Romano AOP\", \"marque\": \"CARREFOUR FRANCE\", \"quantite\": \"50 g\", \"nutriscore\": \"E\"}, {\"code\": \"2202659030171\", \"nom\": \"Pecorino romano AOP\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"E\"}, {\"code\": \"2449188017819\", \"nom\": \"Pecorino romano AOP\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"E\"}, {\"code\": \"2449188017109\", \"nom\": \"Pecorino romano AOP\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"E\"}, {\"code\": \"2449188016577\", \"nom\": \"Pecorino Romano AOP\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"E\"}]"
+   },
+   {
+    "outil": "fiche_produit",
+    "arguments": {
+     "code": "3560071012823"
+    },
+    "resultat": "{\"code\": \"3560071012823\", \"nom\": \"Pecorino Romano AOP\", \"marque\": \"CARREFOUR FRANCE\", \"quantite\": \"50 g\", \"nutriscore\": \"E\", \"nova\": 3, \"pour_100g\": {\"énergie (kcal)\": 406.0, \"matières grasses\": 34.0, \"acides gras saturés\": 23.0, \"glucides\": 0.0, \"sucres\": 0.0, \"protéines\": 25.0, \"sel\": 4.7}, \"allergenes\": [\"milk\"], \"traces\": [], \"ingredients\": \"Lait thermisé de brebis, sel, présure d'agneau, ferments lactiques.\", \"source\": \"https://world.openfoodfacts.org/product/3560071012823\"}"
+   },
+   {
+    "outil": "repondre",
+    "arguments": {
+     "reponse": "Le Pecorino Romano AOP de Carrefour France contient **4,7 g de sel pour 100 g**.",
+     "codes": [
+      "3560071012823"
+     ],
+     "valeur": null,
+     "trouve": true
+    }
+   }
+  ],
+  "secondes": 65.96372173599957
+ },
+ {
+  "question": "Je voudrais savoir combien d'acides gras saturés contient « La Crème Chocolat Noir » de Mamie Nova (pour 100 g).",
+  "type": "valeur",
+  "reponse": "La Crème Chocolat Noir Mamie Nova contient **6,9 g d'acides gras saturés pour 100 g**.",
+  "valeur": "6,9",
+  "codes": [
+   "3456770035655"
+  ],
+  "trace": [
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "La Crème Chocolat Noir Mamie Nova"
+    },
+    "resultat": "[{\"code\": \"3456770913564\", \"nom\": \"Crème chocolat noir\", \"marque\": \"Mamie Nova\", \"quantite\": null, \"nutriscore\": \"D\"}, {\"code\": \"0256075061921\", \"nom\": \"Creme chocolat banane\", \"marque\": \"Mamie Nova\", \"quantite\": null, \"nutriscore\": null}, {\"code\": \"3456770914356\", \"nom\": \"Offre Maxi Crème Chocolat Noir Intense\", \"marque\": \"Mamie Nova\", \"quantite\": null, \"nutriscore\": \"D\"}, {\"code\": \"3456772020802\", \"nom\": \"Mamie nova\", \"marque\": \"Mamie Nova\", \"quantite\": null, \"nutriscore\": null}, {\"code\": \"3456770035655\", \"nom\": \"La Crème Chocolat Noir\", \"marque\": \"Mamie Nova\", \"quantite\": \"300 g (2x150 g)\", \"nutriscore\": \"D\"}]"
+   },
+   {
+    "outil": "fiche_produit",
+    "arguments": {
+     "code": "3456770035655"
+    },
+    "resultat": "{\"code\": \"3456770035655\", \"nom\": \"La Crème Chocolat Noir\", \"marque\": \"Mamie Nova\", \"quantite\": \"300 g (2x150 g)\", \"nutriscore\": \"D\", \"nova\": 4, \"pour_100g\": {\"énergie (kcal)\": 195.0, \"matières grasses\": 10.9, \"acides gras saturés\": 6.9, \"glucides\": 19.4, \"sucres\": 17.5, \"fibres\": 2.3, \"protéines\": 3.7, \"sel\": 0.09}, \"allergenes\": [\"milk\", \"soybeans\"], \"traces\": [\"eggs\", \"nuts\"], \"ingredients\": \"Lait entier, crème 13,5%, sucre, chocolat noir 11% (pâte de cacao, sucre, émulsifiant : lecithine), poudre de cacao, amidon modifié, épaississant: carraghénanes (extrait d'algues), protéines de lait. Peut contenir de l'œuf et des fruits à coque.\", \"source\": \"https://world.openfoodfacts.org/product/3456770035655\"}"
+   },
+   {
+    "outil": "repondre",
+    "arguments": {
+     "reponse": "La Crème Chocolat Noir Mamie Nova contient **6,9 g d'acides gras saturés pour 100 g**.",
+     "codes": [
+      "3456770035655"
+     ],
+     "valeur": "6,9"
+    }
+   }
+  ],
+  "secondes": 92.41294612399906
+ },
+ {
+  "question": "Donne moi la lettre Nutri-Score de « Encornet geant cuit » de Nuchar.",
+  "type": "nutriscore",
+  "reponse": "Le Nutri-Score de l'Encornet géant cuit Nuchar est un A.",
+  "valeur": "A",
+  "codes": [
+   "8425876102405"
+  ],
+  "trace": [
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Encornet géant cuit Nuchar"
+    },
+    "resultat": "[{\"code\": \"8425876102405\", \"nom\": \"Encornet geant cuit\", \"marque\": \"Nuchar\", \"quantite\": \"265 g\", \"nutriscore\": \"A\"}, {\"code\": \"8425876102689\", \"nom\": \"Calamar Troceado Encornet Géant Cuit Morceaux (avec persil)\", \"marque\": \"Nuchar\", \"quantite\": \"500 g\", \"nutriscore\": \"C\"}, {\"code\": \"2869768014500\", \"nom\": \"Encornet geant\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"B\"}, {\"code\": \"2416982026842\", \"nom\": \"ENCORNET GÉANT\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"C\"}, {\"code\": \"8410149019863\", \"nom\": \"Encornet géant\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}]"
+   },
+   {
+    "outil": "fiche_produit",
+    "arguments": {
+     "code": "8425876102405"
+    },
+    "resultat": "{\"code\": \"8425876102405\", \"nom\": \"Encornet geant cuit\", \"marque\": \"Nuchar\", \"quantite\": \"265 g\", \"nutriscore\": \"A\", \"nova\": 4, \"pour_100g\": {\"énergie (kcal)\": 94.0, \"matières grasses\": 1.7, \"acides gras saturés\": 1.2, \"glucides\": 1.0, \"sucres\": 0.3, \"fibres\": 0.0, \"protéines\": 19.0, \"sel\": 1.0}, \"allergenes\": [\"milk\", \"molluscs\"], \"traces\": [], \"ingredients\": \"Encornet géant, amidon de riz, sel, protéine de lait, antioxydant ascorbate de sodium,\", \"source\": \"https://world.openfoodfacts.org/product/8425876102405\"}"
+   },
+   {
+    "outil": "repondre",
+    "arguments": {
+     "reponse": "Le Nutri-Score de l'Encornet géant cuit Nuchar est un A.",
+     "codes": [
+      "8425876102405"
+     ],
+     "valeur": "A"
+    }
+   }
+  ],
+  "secondes": 44.531816761998925
+ },
+ {
+  "question": "Quel est le Nutri-Score de « Beurre de cacahuètes CREAMY - 350g » de Ivoria ?",
+  "type": "nutriscore",
+  "reponse": "Le Nutri-Score du beurre de cacahuètes CREAMY - 350g Ivoria est B.",
+  "valeur": "B",
+  "codes": [
+   "3250393461637"
+  ],
+  "trace": [
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Beurre de cacahuètes CREAMY - 350g Ivoria"
+    },
+    "resultat": "[{\"code\": \"3250393461637\", \"nom\": \"Beurre de cacahuètes CREAMY - 350g\", \"marque\": \"Ivoria\", \"quantite\": \"350 g\", \"nutriscore\": \"B\"}, {\"code\": \"3250393478536\", \"nom\": \"Beurre de cacahuètes 100% - 350g\", \"marque\": \"Ivoria\", \"quantite\": \"350 g\", \"nutriscore\": \"A\"}, {\"code\": \"3250393472367\", \"nom\": \"Beurre de cacahuètes CRUNCHY - 350g\", \"marque\": \"Ivoria\", \"quantite\": \"350 g\", \"nutriscore\": \"B\"}, {\"code\": \"0313613489897\", \"nom\": \"Beurre de cacahuètes creamy\", \"marque\": null, \"quantite\": null, \"nutriscore\": null}, {\"code\": \"3760091721709\", \"nom\": \"beurre de cacahuètes\", \"marque\": \"ethiquable\", \"quantite\": \"350g\", \"nutriscore\": \"C\"}]"
+   },
+   {
+    "outil": "fiche_produit",
+    "arguments": {
+     "code": "3250393461637"
+    },
+    "resultat": "{\"code\": \"3250393461637\", \"nom\": \"Beurre de cacahuètes CREAMY - 350g\", \"marque\": \"Ivoria\", \"quantite\": \"350 g\", \"nutriscore\": \"B\", \"nova\": 4, \"pour_100g\": {\"énergie (kcal)\": 645.4, \"matières grasses\": 50.0, \"acides gras saturés\": 6.3, \"glucides\": 18.0, \"sucres\": 9.4, \"fibres\": 5.7, \"protéines\": 28.0, \"sel\": 0.47}, \"allergenes\": [\"peanuts\"], \"traces\": [], \"ingredients\": \"CACAHUÈTES grillées 92%, sucre, huile de tournesol, sel, huile de colza totalement hydrogénée.\", \"source\": \"https://world.openfoodfacts.org/product/3250393461637\"}"
+   },
+   {
+    "outil": "repondre",
+    "arguments": {
+     "reponse": "Le Nutri-Score du beurre de cacahuètes CREAMY - 350g Ivoria est B.",
+     "codes": [
+      "3250393461637"
+     ],
+     "valeur": "B"
+    }
+   }
+  ],
+  "secondes": 57.27339570700133
+ },
+ {
+  "question": "Est-ce que « Le brookie éclats de biscuit et morceaux de chocolat » de Les Préférés d'Amandine contient des œufs ?",
+  "type": "allergene",
+  "reponse": "Oui, ce produit contient des œufs.",
+  "valeur": null,
+  "codes": [
+   "3760026380988"
+  ],
+  "trace": [
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Le brookie éclats de biscuit et morceaux de chocolat Les Préférés d'Amandine"
+    },
+    "resultat": "[{\"code\": \"3760026380988\", \"nom\": \"Le brookie éclats de biscuit et morceaux de chocolat\", \"marque\": \"Les Préférés d'Amandine\", \"quantite\": \"320 g\", \"nutriscore\": \"E\"}, {\"code\": \"3329224122006\", \"nom\": \"Tartelette Au Caramel Et Chocolat\", \"marque\": \"Les Preferes D'amandine\", \"quantite\": null, \"nutriscore\": \"E\"}, {\"code\": \"3760026381794\", \"nom\": \"Carrot Cake\", \"marque\": \"Les Préférés d'Amandine\", \"quantite\": null, \"nutriscore\": \"D\"}, {\"code\": \"3760026382050\", \"nom\": \"6 Cupcakes\", \"marque\": \"Les préférés d’Amandine\", \"quantite\": null, \"nutriscore\": null}, {\"code\": \"3760026386416\", \"nom\": \"Le moelleux amandes chocolat\", \"marque\": \"les préférés d'Amandine\", \"quantite\": \"350 g\", \"nutriscore\": \"E\"}]"
+   },
+   {
+    "outil": "fiche_produit",
+    "arguments": {
+     "code": "3760026380988"
+    },
+    "resultat": "{\"code\": \"3760026380988\", \"nom\": \"Le brookie éclats de biscuit et morceaux de chocolat\", \"marque\": \"Les Préférés d'Amandine\", \"quantite\": \"320 g\", \"nutriscore\": \"E\", \"nova\": 4, \"pour_100g\": {\"énergie (kcal)\": 456.0, \"matières grasses\": 25.0, \"acides gras saturés\": 9.4, \"glucides\": 51.0, \"sucres\": 34.0, \"fibres\": 3.7, \"protéines\": 5.9, \"sel\": 0.34}, \"allergenes\": [\"eggs\", \"gluten\", \"milk\", \"soybeans\"], \"traces\": [\"nuts\", \"sesame-seeds\"], \"ingredients\": \"Sucre roux de canne 22,6%, farine de blé 20%, œufs entiers, huile de tournesol, chocolat noir 11% (pâte de cacao*, sucre, cacao maigre en poudre*, émulsifiant : lécithines de soja), morceaux de chocolat noir 9,3% (sucre, pâte de cacao*, beurre de cacao*, dextrose, émulsifiant : lécithines de soja, arôme naturel de vanille), beurre, humectant: glycérol, sirop de sucre inverti, cacao en poudre*, pou\", \"source\": \"https://world.openfoodfacts.org/product/3760026380988\"}"
+   },
+   {
+    "outil": "repondre",
+    "arguments": {
+     "reponse": "Oui, ce produit contient des œufs.",
+     "codes": [
+      "3760026380988"
+     ],
+     "trouve": true
+    }
+   }
+  ],
+  "secondes": 55.34930823100149
+ },
+ {
+  "question": "Je suis allergique, « Moutarde de Dijon (Forte) » de Prix Mini contient-il des arachides ?",
+  "type": "allergene",
+  "reponse": "Non, la moutarde de Dijon Forte de Prix Mini ne contient pas d'arachides.",
+  "valeur": null,
+  "codes": [
+   "3660992011759"
+  ],
+  "trace": [
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Moutarde de Dijon Forte Prix Mini"
+    },
+    "resultat": "[{\"code\": \"3660992011759\", \"nom\": \"Moutarde de Dijon (Forte)\", \"marque\": \"Prix Mini\", \"quantite\": \"370 g\", \"nutriscore\": \"E\"}, {\"code\": \"16375438\", \"nom\": \"Moutarde forte de Dijon\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"E\"}, {\"code\": \"3291480308121\", \"nom\": \"Moutarde forte de Dijon\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"E\"}, {\"code\": \"2760303058280\", \"nom\": \"Moutarde de Dijon Forte\", \"marque\": null, \"quantite\": null, \"nutriscore\": null}, {\"code\": \"6130214300222\", \"nom\": \"Moutarde forte de Dijon\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}]"
+   },
+   {
+    "outil": "fiche_produit",
+    "arguments": {
+     "code": "3660992011759"
+    },
+    "resultat": "{\"code\": \"3660992011759\", \"nom\": \"Moutarde de Dijon (Forte)\", \"marque\": \"Prix Mini\", \"quantite\": \"370 g\", \"nutriscore\": \"E\", \"nova\": 3, \"pour_100g\": {\"énergie (kcal)\": 149.0, \"matières grasses\": 11.5, \"acides gras saturés\": 0.8, \"glucides\": 3.2, \"sucres\": 2.7, \"fibres\": 2.1, \"protéines\": 7.2, \"sel\": 6.5}, \"allergenes\": [\"mustard\"], \"traces\": [], \"ingredients\": \"Eau, graines de moutarde, vinaigre d'alcool, sel, antioxydant : disulfite de potassium, acidifiant : acide citrique.\", \"source\": \"https://world.openfoodfacts.org/product/3660992011759\"}"
+   },
+   {
+    "outil": "repondre",
+    "arguments": {
+     "reponse": "Non, la moutarde de Dijon Forte de Prix Mini ne contient pas d'arachides.",
+     "codes": [
+      "3660992011759"
+     ],
+     "valeur": null,
+     "trouve": true
+    }
+   }
+  ],
+  "secondes": 49.40093838499888
+ },
+ {
+  "question": "Je cherche dans les sardines celui qui a le moins de sucres.",
+  "type": "classement",
+  "reponse": "Les sardines avec le moins de sucres sont celles de Connétable ou Cap Rousset, avec 0 g de sucres pour 100 g.",
+  "valeur": null,
+  "codes": [
+   "3245412542831",
+   "3251870003838",
+   "3560070894772",
+   "3263670111330",
+   "5606677004041"
+  ],
+  "trace": [
+   {
+    "outil": "classer_produits",
+    "arguments": {
+     "categorie": "sardines",
+     "critere": "sucres",
+     "sens": "moins"
+    },
+    "resultat": "{\"categorie\": \"sardines\", \"critere\": \"sucres\", \"sens\": \"moins\", \"nombre_produits\": 1552, \"produits\": [{\"code\": \"3245412542831\", \"nom\": \"Sardines à l'huile d'olive vierge extra\", \"marque\": \"Carrefour\", \"valeur\": 0.0}, {\"code\": \"3251870003838\", \"nom\": \"Sardines au naturel\", \"marque\": \"Cap Rousset\", \"valeur\": 0.0}, {\"code\": \"3560070894772\", \"nom\": \"Sardines de Bretagne\", \"marque\": \"Reflets de France\", \"valeur\": 0.0}, {\"code\": \"3263670111330\", \"nom\": \"Sardines\", \"marque\": \"Connétable\", \"valeur\": 0.0}, {\"code\": \"5606677004041\", \"nom\": \"SARDINES A L\\\\'HUILE D\\\\'OLIVE VIERGE EXTRA\", \"marque\": \"MINERVA\", \"valeur\": 0.0}]}"
+   },
+   {
+    "outil": "repondre",
+    "arguments": {
+     "reponse": "Les sardines avec le moins de sucres sont celles de Connétable ou Cap Rousset, avec 0 g de sucres pour 100 g.",
+     "codes": [
+      "3245412542831",
+      "3251870003838",
+      "3560070894772",
+      "3263670111330",
+      "5606677004041"
+     ],
+     "valeur": null,
+     "trouve": true
+    }
+   }
+  ],
+  "secondes": 119.90645059099916
+ },
+ {
+  "question": "Quel produit de la catégorie colas a le moins de protéines ?",
+  "type": "classement",
+  "reponse": "Le Coca-Cola sans sucres (Coca-Cola) a le moins de protéines parmi les colas avec 0 g pour 100 g.",
+  "valeur": null,
+  "codes": [
+   "5449000214799"
+  ],
+  "trace": [
+   {
+    "outil": "classer_produits",
+    "arguments": {
+     "categorie": "colas",
+     "critere": "proteines",
+     "sens": "moins"
+    },
+    "resultat": "{\"categorie\": \"colas\", \"critere\": \"proteines\", \"sens\": \"moins\", \"nombre_produits\": 841, \"produits\": [{\"code\": \"5449000214799\", \"nom\": \"Coca-Cola sans sucres\", \"marque\": \"Coca-Cola\", \"valeur\": 0.0}, {\"code\": \"5449000214911\", \"nom\": \"Coca-Cola Original\", \"marque\": \"Coca-Cola\", \"valeur\": 0.0}, {\"code\": \"5449000054227\", \"nom\": \"Coca-Cola Original Taste\", \"marque\": \"Coca-Cola\", \"valeur\": 0.0}, {\"code\": \"5449000131836\", \"nom\": \"Zéro Sucre\", \"marque\": \"COCA-COLA SERVICES SA/NV\", \"valeur\": 0.0}, {\"code\": \"5449000000439\", \"nom\": \"Coca Cola Original taste\", \"marque\": \"Coca-Cola\", \"valeur\": 0.0}]}"
+   },
+   {
+    "outil": "fiche_produit",
+    "arguments": {
+     "code": "5449000214799"
+    },
+    "resultat": "{\"code\": \"5449000214799\", \"nom\": \"Coca-Cola sans sucres\", \"marque\": \"Coca-Cola\", \"quantite\": \"330 mL\", \"nutriscore\": \"C\", \"nova\": 4, \"pour_100g\": {\"énergie (kcal)\": 1.0, \"matières grasses\": 0.0, \"acides gras saturés\": 0.0, \"glucides\": 0.0, \"sucres\": 0.0, \"fibres\": 0.0, \"protéines\": 0.0, \"sel\": 0.01}, \"allergenes\": [], \"traces\": [], \"ingredients\": \"Eau gazéifiée; colorant: E150d; acidifiant: acide phosphorique; édulcorants: aspartame, acésulfame-K, glycosides de stéviol produits par voie enzymatique; arômes naturels; arôme caféine; correcteur d'acidité: citrates de Sodium\", \"source\": \"https://world.openfoodfacts.org/product/5449000214799\"}"
+   },
+   {
+    "outil": "repondre",
+    "arguments": {
+     "reponse": "Le Coca-Cola sans sucres (Coca-Cola) a le moins de protéines parmi les colas avec 0 g pour 100 g.",
+     "codes": [
+      "5449000214799"
+     ],
+     "valeur": null,
+     "trouve": true
+    }
+   }
+  ],
+  "secondes": 191.16239717200006
+ },
+ {
+  "question": "« Fraises Les Gariguettes » de Saveol a-t-il plus de fibres que « Comté Rapé au lait cru » de LE CAVALIER (Aldi), pour 100 g ?",
+  "type": "comparaison",
+  "reponse": "Oui, les Fraises Les Gariguettes de Saveol contiennent plus de fibres (3,8 g) que le Comté Rapé au lait cru de LE CAVALIER (0,5 g) pour 100 g.",
+  "valeur": null,
+  "codes": [
+   "3435530000096",
+   "26064192"
+  ],
+  "trace": [
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Fraisier Les Gariguettes Saveol"
+    },
+    "resultat": "[{\"code\": \"3435530000096\", \"nom\": \"Fraises Les Gariguettes\", \"marque\": \"Saveol\", \"quantite\": \"100\", \"nutriscore\": \"A\"}, {\"code\": \"3700007900293\", \"nom\": \"Les fraises gariguettes\", \"marque\": null, \"quantite\": null, \"nutriscore\": null}, {\"code\": \"3435532600003\", \"nom\": \"Les Cerises 250 g - Savéol\", \"marque\": \"Savéol\", \"quantite\": \"250 g\", \"nutriscore\": \"A\"}, {\"code\": \"3435535000015\", \"nom\": \"Les Cerises\", \"marque\": \"Savéol\", \"quantite\": \"500 g\", \"nutriscore\": \"A\"}, {\"code\": \"3435530000034\", \"nom\": \"Les Fraises\", \"marque\": \"Savéol\", \"quantite\": \"250 g\", \"nutriscore\": \"A\"}]"
+   },
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Comté Rapé au lait cru LE CAVALIER Aldi"
+    },
+    "resultat": "[{\"code\": \"26064192\", \"nom\": \"Comté Rapé au lait cru\", \"marque\": \"LE CAVALIER (Aldi)\", \"quantite\": \"150 g\", \"nutriscore\": \"D\"}, {\"code\": \"4068262050184\", \"nom\": \"Comté râpé au lait cru\", \"marque\": \"Milsani\", \"quantite\": null, \"nutriscore\": \"D\"}, {\"code\": \"2165538003157\", \"nom\": \"Le cavalier\", \"marque\": \"Aldi\", \"quantite\": null, \"nutriscore\": \"C\"}, {\"code\": \"2006050033478\", \"nom\": \"Emmental râpé\", \"marque\": \"Le Cavalier\", \"quantite\": null, \"nutriscore\": null}, {\"code\": \"03365366\", \"nom\": \"Emmental rapé\", \"marque\": \"Le Cavalier\", \"quantite\": null, \"nutriscore\": \"D\"}]"
+   },
+   {
+    "outil": "fiche_produit",
+    "arguments": {
+     "code": "3435530000096"
+    },
+    "resultat": "{\"code\": \"3435530000096\", \"nom\": \"Fraises Les Gariguettes\", \"marque\": \"Saveol\", \"quantite\": \"100\", \"nutriscore\": \"A\", \"nova\": 1, \"pour_100g\": {\"énergie (kcal)\": 38.6, \"matières grasses\": 0.25, \"acides gras saturés\": 0.0, \"glucides\": 6.03, \"sucres\": 5.6, \"fibres\": 3.8, \"protéines\": 0.63, \"sel\": 0.01}, \"allergenes\": [], \"traces\": [], \"ingredients\": \"fraise\", \"source\": \"https://world.openfoodfacts.org/product/3435530000096\"}"
+   },
+   {
+    "outil": "fiche_produit",
+    "arguments": {
+     "code": "26064192"
+    },
+    "resultat": "{\"code\": \"26064192\", \"nom\": \"Comté Rapé au lait cru\", \"marque\": \"LE CAVALIER (Aldi)\", \"quantite\": \"150 g\", \"nutriscore\": \"D\", \"nova\": 3, \"pour_100g\": {\"énergie (kcal)\": 410.0, \"matières grasses\": 34.0, \"acides gras saturés\": 24.0, \"glucides\": 0.5, \"sucres\": 0.5, \"fibres\": 0.5, \"protéines\": 26.0, \"sel\": 1.0}, \"allergenes\": [\"milk\"], \"traces\": [], \"ingredients\": \"Lait cru de vache, sel, ferments lactiques (lait), présure.\", \"source\": \"https://world.openfoodfacts.org/product/26064192\"}"
+   },
+   {
+    "outil": "comparer_produits",
+    "arguments": {
+     "codes": [
+      "3435530000096",
+      "26064192"
+     ],
+     "critere": "fibres"
+    },
+    "resultat": "{\"critere\": \"fibres\", \"unite_pour_100g\": \"g\", \"produits\": [{\"code\": \"3435530000096\", \"nom\": \"Fraises Les Gariguettes\", \"marque\": \"Saveol\", \"quantite\": \"100\", \"nutriscore\": \"A\", \"valeur\": 3.8}, {\"code\": \"26064192\", \"nom\": \"Comté Rapé au lait cru\", \"marque\": \"LE CAVALIER (Aldi)\", \"quantite\": \"150 g\", \"nutriscore\": \"D\", \"valeur\": 0.5}]}"
+   },
+   {
+    "outil": "repondre",
+    "arguments": {
+     "reponse": "Oui, les Fraises Les Gariguettes de Saveol contiennent plus de fibres (3,8 g) que le Comté Rapé au lait cru de LE CAVALIER (0,5 g) pour 100 g.",
+     "codes": [
+      "3435530000096",
+      "26064192"
+     ],
+     "valeur": null,
+     "trouve": true
+    }
+   }
+  ],
+  "secondes": 383.94677266800136
+ },
+ {
+  "question": "Est-ce que « Weetabix Minis Choco 600g » de Weetabix contient plus de sel que « Caramels à la crème fraiche de Normandie - 200g » de Elodie ?",
+  "type": "comparaison",
+  "reponse": "Non, le Weetabix Minis Choco contient moins de sel (0,08 g) que les caramels à la crème fraîche de Normandie (0,91 g).",
+  "valeur": null,
+  "codes": [
+   "5010029219241",
+   "3250390632276"
+  ],
+  "trace": [
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Weetabix Minis Choco 600g"
+    },
+    "resultat": "[{\"code\": \"5010029219241\", \"nom\": \"Weetabix Minis Choco 600g\", \"marque\": \"Weetabix\", \"quantite\": \"600g\", \"nutriscore\": \"A\"}, {\"code\": \"33624525\", \"nom\": \"Weetabix crispy minis\", \"marque\": \"Weetabix\", \"quantite\": null, \"nutriscore\": null}, {\"code\": \"5010029222852\", \"nom\": \"Crispy minis\", \"marque\": \"Weetabix\", \"quantite\": null, \"nutriscore\": null}, {\"code\": \"5010029220049\", \"nom\": \"Minis Banana\", \"marque\": \"Weetabix\", \"quantite\": \"450 g\", \"nutriscore\": \"C\"}, {\"code\": \"7610227900071\", \"nom\": \"Spatzlini minis\", \"marque\": \"Hilcona\", \"quantite\": \"600g\", \"nutriscore\": \"C\"}]"
+   },
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Caramels à la crème fraîche de Normandie - 200g"
+    },
+    "resultat": "[{\"code\": \"3250390632276\", \"nom\": \"Caramels à la crème fraiche de Normandie - 200g\", \"marque\": \"Elodie\", \"quantite\": \"200 g\", \"nutriscore\": \"E\"}, {\"code\": \"3250391167012\", \"nom\": \"Caramels à la crème fraiche de Normandie - 175g\", \"marque\": \"Netto\", \"quantite\": \"175 g\", \"nutriscore\": \"E\"}, {\"code\": \"3267031500450\", \"nom\": \"Crème fraîche de Normandie\", \"marque\": \"Marie Harel\", \"quantite\": \"200g\", \"nutriscore\": \"D\"}, {\"code\": \"3596710447923\", \"nom\": \"Caramels durs à la crème fraîche de Normandie\", \"marque\": \"Auchan\", \"quantite\": \"0.175 kg\", \"nutriscore\": \"E\"}, {\"code\": \"3564700580899\", \"nom\": \"Caramels durs à la crème fraîche de Normandie\", \"marque\": \"Marque Repère\", \"quantite\": \"175 g\", \"nutriscore\": \"E\"}]"
+   },
+   {
+    "outil": "fiche_produit",
+    "arguments": {
+     "code": "5010029219241"
+    },
+    "resultat": "{\"code\": \"5010029219241\", \"nom\": \"Weetabix Minis Choco 600g\", \"marque\": \"Weetabix\", \"quantite\": \"600g\", \"nutriscore\": \"A\", \"nova\": 4, \"pour_100g\": {\"énergie (kcal)\": 154.0, \"matières grasses\": 2.0, \"acides gras saturés\": 0.9, \"glucides\": 28.0, \"sucres\": 6.8, \"fibres\": 4.0, \"protéines\": 4.0, \"sel\": 0.08}, \"allergenes\": [\"gluten\", \"soybeans\"], \"traces\": [\"milk\", \"nuts\"], \"ingredients\": \"Blé complet (89%), chocolat noir (12%) (sucre, pâte de cacao, beurre de cacao, émulsifiant: lécithine de soja, arôme), sel, arômes, fer, niacine, thiamine (vitamine B1), riboflavine (vitamine B2), acide folique, vitamine D\", \"source\": \"https://world.openfoodfacts.org/product/5010029219241\"}"
+   },
+   {
+    "outil": "fiche_produit",
+    "arguments": {
+     "code": "3250390632276"
+    },
+    "resultat": "{\"code\": \"3250390632276\", \"nom\": \"Caramels à la crème fraiche de Normandie - 200g\", \"marque\": \"Elodie\", \"quantite\": \"200 g\", \"nutriscore\": \"E\", \"nova\": 4, \"pour_100g\": {\"énergie (kcal)\": 422.0, \"matières grasses\": 8.0, \"acides gras saturés\": 5.2, \"glucides\": 86.0, \"sucres\": 73.0, \"fibres\": 0.4, \"protéines\": 1.3, \"sel\": 0.91}, \"allergenes\": [\"gluten\", \"milk\"], \"traces\": [], \"ingredients\": \"Sucre, sirop de glucose, crème fraîche de Normandie 17% (dont lait), poudre de lait écrémé, sel, dextrose, arôme naturel de vanille.\", \"source\": \"https://world.openfoodfacts.org/product/3250390632276\"}"
+   },
+   {
+    "outil": "comparer_produits",
+    "arguments": {
+     "codes": [
+      "5010029219241",
+      "3250390632276"
+     ],
+     "critere": "sel"
+    },
+    "resultat": "{\"critere\": \"sel\", \"unite_pour_100g\": \"g\", \"produits\": [{\"code\": \"5010029219241\", \"nom\": \"Weetabix Minis Choco 600g\", \"marque\": \"Weetabix\", \"quantite\": \"600g\", \"nutriscore\": \"A\", \"valeur\": 0.08}, {\"code\": \"3250390632276\", \"nom\": \"Caramels à la crème fraiche de Normandie - 200g\", \"marque\": \"Elodie\", \"quantite\": \"200 g\", \"nutriscore\": \"E\", \"valeur\": 0.91}]}"
+   },
+   {
+    "outil": "repondre",
+    "arguments": {
+     "reponse": "Non, le Weetabix Minis Choco contient moins de sel (0,08 g) que les caramels à la crème fraîche de Normandie (0,91 g).",
+     "codes": [
+      "5010029219241",
+      "3250390632276"
+     ],
+     "valeur": null,
+     "trouve": true
+    }
+   }
+  ],
+  "secondes": 276.82025072899705
+ },
+ {
+  "question": "Si je mange 330 g de « Mochi au thé vert » de Taiwan Dessert, ça fait combien de protéines ?",
+  "type": "portion",
+  "reponse": "330 g de Mochi au thé vert de Taiwan Dessert contiennent environ 7,3 g de protéines.",
+  "valeur": null,
+  "codes": [
+   "4711931018441"
+  ],
+  "trace": [
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Mochi au thé vert Taiwan Dessert"
+    },
+    "resultat": "[{\"code\": \"4711931018441\", \"nom\": \"Mochi au thé vert\", \"marque\": \"Taiwan Dessert\", \"quantite\": \"210 g\", \"nutriscore\": \"D\"}, {\"code\": \"2016243025586\", \"nom\": \"Taiwan dessert Japanese mochi\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}, {\"code\": \"4711931034922\", \"nom\": \"Custard Mochi\", \"marque\": \"Taiwan Dessert\", \"quantite\": null, \"nutriscore\": \"C\"}, {\"code\": \"4711931027832\", \"nom\": \"Mochi Durian\", \"marque\": \"Taiwan Dessert\", \"quantite\": \"210 g\", \"nutriscore\": \"D\"}, {\"code\": \"4711931023391\", \"nom\": \"Mochi Roll\", \"marque\": \"Taiwan Dessert\", \"quantite\": \"150 g\", \"nutriscore\": \"D\"}]"
+   },
+   {
+    "outil": "fiche_produit",
+    "arguments": {
+     "code": "4711931018441"
+    },
+    "resultat": "{\"code\": \"4711931018441\", \"nom\": \"Mochi au thé vert\", \"marque\": \"Taiwan Dessert\", \"quantite\": \"210 g\", \"nutriscore\": \"D\", \"nova\": 4, \"pour_100g\": {\"énergie (kcal)\": 340.0, \"matières grasses\": 3.7, \"acides gras saturés\": 1.8, \"glucides\": 74.0, \"sucres\": 33.0, \"fibres\": 0.4, \"protéines\": 2.2, \"sel\": 0.06}, \"allergenes\": [\"soybeans\"], \"traces\": [\"gluten\", \"nuts\", \"peanuts\", \"sesame-seeds\", \"soybeans\"], \"ingredients\": \"Maltose, riz 35 %, pâte de thé vert 20 % (thé vert en poudre, haricot blanc, sucre, maltose, huile de palme), sucre, huile de soja, thé vert en poudre 5 %, amidon de tapioca, conservateur : E200, arôme, colorants : E133-E102,\", \"source\": \"https://world.openfoodfacts.org/product/4711931018441\"}"
+   },
+   {
+    "outil": "calculer_portion",
+    "arguments": {
+     "code": "4711931018441",
+     "grammes": 330
+    },
+    "resultat": "{\"code\": \"4711931018441\", \"nom\": \"Mochi au thé vert\", \"grammes\": 330.0, \"apports\": {\"énergie (kcal)\": 1122.0, \"matières grasses\": 12.21, \"acides gras saturés\": 5.94, \"glucides\": 244.2, \"sucres\": 108.9, \"fibres\": 1.32, \"protéines\": 7.26, \"sel\": 0.2}}"
+   },
+   {
+    "outil": "repondre",
+    "arguments": {
+     "reponse": "330 g de Mochi au thé vert de Taiwan Dessert contiennent environ 7,3 g de protéines.",
+     "codes": [
+      "4711931018441"
+     ],
+     "valeur": null
+    }
+   }
+  ],
+  "secondes": 110.13444815700132
+ },
+ {
+  "question": "Si je mange 150 g de « Caviar d’aubergines » de Champlat, ça fait combien de sel ?",
+  "type": "portion",
+  "reponse": "150 g de caviar d’aubergines Champlat contiennent environ 1,1 g de sel.",
+  "valeur": null,
+  "codes": [
+   "3493833140246"
+  ],
+  "trace": [
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Caviar d’aubergines Champlat"
+    },
+    "resultat": "[{\"code\": \"3493833140246\", \"nom\": \"Caviar d’aubergines\", \"marque\": \"Champlat\", \"quantite\": \"240 g\", \"nutriscore\": \"C\"}, {\"code\": \"3493833060209\", \"nom\": \"Caviar d'Aubergines\", \"marque\": \"La Réserve de Champlat\", \"quantite\": \"200 g\", \"nutriscore\": \"A\"}, {\"code\": \"3280950008616\", \"nom\": \"CAVIAR D AUBERGINES\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"C\"}, {\"code\": \"3473650896540\", \"nom\": \"caviar d'aubergines\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}, {\"code\": \"3770024028461\", \"nom\": \"Caviar d'aubergines\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"C\"}]"
+   },
+   {
+    "outil": "fiche_produit",
+    "arguments": {
+     "code": "3493833140246"
+    },
+    "resultat": "{\"code\": \"3493833140246\", \"nom\": \"Caviar d’aubergines\", \"marque\": \"Champlat\", \"quantite\": \"240 g\", \"nutriscore\": \"C\", \"nova\": 3, \"pour_100g\": {\"énergie (kcal)\": 220.0, \"matières grasses\": 22.0, \"acides gras saturés\": 2.4, \"glucides\": 2.9, \"sucres\": 2.9, \"fibres\": 3.3, \"protéines\": 1.2, \"sel\": 0.73}, \"allergenes\": [], \"traces\": [], \"ingredients\": \"Aubergines* (78%), huile de tournesol*, persil*, sel de Camargue, huile d’olive vierge extra*, ail*, jus de citron concentré*, poivre*\", \"source\": \"https://world.openfoodfacts.org/product/3493833140246\"}"
+   },
+   {
+    "outil": "calculer_portion",
+    "arguments": {
+     "code": "3493833140246",
+     "grammes": 150
+    },
+    "resultat": "{\"code\": \"3493833140246\", \"nom\": \"Caviar d’aubergines\", \"grammes\": 150.0, \"apports\": {\"énergie (kcal)\": 330.0, \"matières grasses\": 33.0, \"acides gras saturés\": 3.6, \"glucides\": 4.35, \"sucres\": 4.35, \"fibres\": 4.95, \"protéines\": 1.8, \"sel\": 1.1}}"
+   },
+   {
+    "outil": "repondre",
+    "arguments": {
+     "reponse": "150 g de caviar d’aubergines Champlat contiennent environ 1,1 g de sel.",
+     "codes": [
+      "3493833140246"
+     ],
+     "valeur": null
+    }
+   }
+  ],
+  "secondes": 104.84460585600027
+ },
+ {
+  "question": "Quel est le Nutri-Score du produit « Fromage Courtelin affiné » ?",
+  "type": "inconnu",
+  "reponse": "Je n'ai pas trouvé de produit exactement nommé « Fromage Courtelin affiné » dans la base Open Food Facts. Vérifiez s'il s'agit d'une marque spécifique ou d'une autre référence.",
+  "valeur": null,
+  "codes": [],
+  "trace": [
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Fromage Courtelin affiné"
+    },
+    "resultat": "[{\"code\": \"3554190000069\", \"nom\": \"Fromage fermier affiné\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}, {\"code\": \"3304420000259\", \"nom\": \"Fromage Munster affiné\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"E\"}, {\"code\": \"0211002006567\", \"nom\": \"Fromage affiné 100% italien\", \"marque\": null, \"quantite\": null, \"nutriscore\": null}, {\"code\": \"8435115032363\", \"nom\": \"Fromage affiné de Chèvre\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}, {\"code\": \"5604661000109\", \"nom\": \"Fromage affiné de brebis\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}]"
+   },
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Fromage affiné fermier Courtelin"
+    },
+    "resultat": "[{\"code\": \"3554190000069\", \"nom\": \"Fromage fermier affiné\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}, {\"code\": \"3304420000259\", \"nom\": \"Fromage Munster affiné\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"E\"}, {\"code\": \"3307630940056\", \"nom\": \"Fromage non affiné fermier au lait cru\", \"marque\": null, \"quantite\": \"200 g\", \"nutriscore\": \"D\"}, {\"code\": \"0208148025521\", \"nom\": \"FROMAGE FERMIER\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}, {\"code\": \"5604661000109\", \"nom\": \"Fromage affiné de brebis\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}]"
+   },
+   {
+    "outil": "fiche_produit",
+    "arguments": {
+     "code": "3554190000069"
+    },
+    "resultat": "{\"code\": \"3554190000069\", \"nom\": \"Fromage fermier affiné\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\", \"nova\": null, \"pour_100g\": {\"énergie (kcal)\": 272.0, \"matières grasses\": 21.5, \"acides gras saturés\": 15.8, \"glucides\": 3.5, \"sucres\": 0.7, \"protéines\": 16.1, \"sel\": 1.6}, \"allergenes\": [], \"traces\": [], \"ingredients\": null, \"source\": \"https://world.openfoodfacts.org/product/3554190000069\"}"
+   },
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Fromage affiné fermier"
+    },
+    "resultat": "[{\"code\": \"3554190000069\", \"nom\": \"Fromage fermier affiné\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}, {\"code\": \"3304420000259\", \"nom\": \"Fromage Munster affiné\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"E\"}, {\"code\": \"3307630940056\", \"nom\": \"Fromage non affiné fermier au lait cru\", \"marque\": null, \"quantite\": \"200 g\", \"nutriscore\": \"D\"}, {\"code\": \"0208148025521\", \"nom\": \"FROMAGE FERMIER\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}, {\"code\": \"5604661000109\", \"nom\": \"Fromage affiné de brebis\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}]"
+   },
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Courtelin affiné"
+    },
+    "resultat": "[{\"code\": \"0214103030318\", \"nom\": \"Affiné\", \"marque\": null, \"quantite\": null, \"nutriscore\": null}, {\"code\": \"0200080025911\", \"nom\": \"Chèvre affine\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}, {\"code\": \"3486072440017\", \"nom\": \"Chabis affiné\", \"marque\": null, \"quantite\": null, \"nutriscore\": null}, {\"code\": \"3411241009207\", \"nom\": \"Pyramide affiné\", \"marque\": null, \"quantite\": null, \"nutriscore\": null}, {\"code\": \"2159780000002\", \"nom\": \"L affiné\", \"marque\": null, \"quantite\": null, \"nutriscore\": null}]"
+   },
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Fromage Courtelin"
+    },
+    "resultat": "[{\"code\": \"9800460306008\", \"nom\": \"Fromage\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}, {\"code\": \"0069104042217\", \"nom\": \"Fromage\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"C\"}, {\"code\": \"0299692018633\", \"nom\": \"Fromage\", \"marque\": null, \"quantite\": null, \"nutriscore\": null}, {\"code\": \"3480341004498\", \"nom\": \"Fromage\", \"marque\": null, \"quantite\": null, \"nutriscore\": \"D\"}, {\"code\": \"3700640470160\", \"nom\": \"Fromage\", \"marque\": null, \"quantite\": null, \"nutriscore\": null}]"
+   },
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Fromage fermier affiné Courtelin"
+    }
+   },
+   {
+    "outil": "repondre",
+    "arguments": {
+     "reponse": "Je n'ai pas trouvé de produit exactement nommé « Fromage Courtelin affiné » dans la base Open Food Facts. Vérifiez s'il s'agit d'une marque spécifique ou d'une autre référence.",
+     "trouve": false
+    }
+   }
+  ],
+  "secondes": 337.053644665
+ }
+]

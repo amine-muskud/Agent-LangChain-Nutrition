@@ -1,0 +1,161 @@
+{
+ "modele": "ministral3b",
+ "systemes": {
+  "llm_seul": {
+   "libelle": "LLM seul",
+   "questions": 170,
+   "exactitude": 0.2647058823529412,
+   "ic_exactitude": [
+    0.2,
+    0.3352941176470588
+   ],
+   "par_type": {
+    "allergène": {
+     "exactitude": 0.72,
+     "questions": 25
+    },
+    "classement dans une catégorie": {
+     "exactitude": 0.12,
+     "questions": 25
+    },
+    "comparaison de deux produits": {
+     "exactitude": 0.28,
+     "questions": 25
+    },
+    "produit inexistant": {
+     "exactitude": 0.5,
+     "questions": 10
+    },
+    "Nutri-Score": {
+     "exactitude": 0.04,
+     "questions": 25
+    },
+    "calcul pour une portion": {
+     "exactitude": 0.08,
+     "questions": 25
+    },
+    "question de santé": {
+     "exactitude": 0.7,
+     "questions": 10
+    },
+    "valeur pour 100 g": {
+     "exactitude": 0.08,
+     "questions": 25
+    }
+   },
+   "secondes_medianes": 42.676733532499384,
+   "appels_outils_moyens": 0.0,
+   "erreurs": 0,
+   "abstentions": 0.34375,
+   "limite_appels_atteinte": 0.0
+  },
+  "rag": {
+   "libelle": "RAG simple",
+   "questions": 170,
+   "exactitude": 0.6411764705882353,
+   "ic_exactitude": [
+    0.5705882352941176,
+    0.711764705882353
+   ],
+   "par_type": {
+    "allergène": {
+     "exactitude": 0.76,
+     "questions": 25
+    },
+    "classement dans une catégorie": {
+     "exactitude": 0.04,
+     "questions": 25
+    },
+    "comparaison de deux produits": {
+     "exactitude": 0.52,
+     "questions": 25
+    },
+    "produit inexistant": {
+     "exactitude": 1.0,
+     "questions": 10
+    },
+    "Nutri-Score": {
+     "exactitude": 1.0,
+     "questions": 25
+    },
+    "calcul pour une portion": {
+     "exactitude": 0.44,
+     "questions": 25
+    },
+    "question de santé": {
+     "exactitude": 0.6,
+     "questions": 10
+    },
+    "valeur pour 100 g": {
+     "exactitude": 0.96,
+     "questions": 25
+    }
+   },
+   "secondes_medianes": 34.02641427550043,
+   "appels_outils_moyens": 1.0,
+   "erreurs": 0,
+   "abstentions": 0.1375,
+   "limite_appels_atteinte": 0.0
+  },
+  "agent": {
+   "libelle": "Agent avec outils",
+   "questions": 170,
+   "exactitude": 0.8705882352941177,
+   "ic_exactitude": [
+    0.8176470588235294,
+    0.9235294117647059
+   ],
+   "par_type": {
+    "allergène": {
+     "exactitude": 0.8,
+     "questions": 25
+    },
+    "classement dans une catégorie": {
+     "exactitude": 0.84,
+     "questions": 25
+    },
+    "comparaison de deux produits": {
+     "exactitude": 0.92,
+     "questions": 25
+    },
+    "produit inexistant": {
+     "exactitude": 0.5,
+     "questions": 10
+    },
+    "Nutri-Score": {
+     "exactitude": 1.0,
+     "questions": 25
+    },
+    "calcul pour une portion": {
+     "exactitude": 1.0,
+     "questions": 25
+    },
+    "question de santé": {
+     "exactitude": 0.4,
+     "questions": 10
+    },
+    "valeur pour 100 g": {
+     "exactitude": 1.0,
+     "questions": 25
+    }
+   },
+   "secondes_medianes": 105.62084948450013,
+   "appels_outils_moyens": 2.9352941176470586,
+   "erreurs": 0,
+   "abstentions": 0.0125,
+   "limite_appels_atteinte": 0.01764705882352941
+  }
+ },
+ "differences": {
+  "agent - rag": [
+   0.22941176470588234,
+   0.14691176470588235,
+   0.3176470588235294
+  ],
+  "agent - llm_seul": [
+   0.6058823529411764,
+   0.5176470588235295,
+   0.6941176470588235
+  ]
+ }
+}
