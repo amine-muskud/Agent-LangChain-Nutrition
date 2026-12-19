@@ -9,6 +9,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode
 
+from .garde_fous import produit_douteux, question_sante, reponse_introuvable, reponse_sante
 from .outils import creer_outils, outil_reponse
 
 SYSTEME_AGENT = """Tu es un assistant nutrition. Tu réponds en français à partir de la base \
@@ -59,7 +60,14 @@ def nombre_appels(messages):
     return sum(1 for m in messages for a in _appels(m) if a["name"] != "repondre")
 
 
-def construire_agent(llm, base, appels_max=8):
+def _question(etat):
+    for message in etat["messages"]:
+        if isinstance(message, HumanMessage):
+            return str(message.content)
+    return ""
+
+
+def construire_agent(llm, base, appels_max=8, garde_fous=True):
     outils = creer_outils(base)
     llm_outils = llm.bind_tools([*outils, outil_reponse()])
 
@@ -88,18 +96,38 @@ def construire_agent(llm, base, appels_max=8):
         texte = dernier.content if isinstance(dernier.content, str) else str(dernier.content)
         return {"final": {"reponse": texte, "codes": [], "valeur": None, "trouve": True}}
 
+    def entree(etat):
+        if garde_fous and question_sante(_question(etat)):
+            return "refus_sante"
+        return "modele"
+
+    def refus_sante(etat):
+        return {"final": reponse_sante()}
+
+    def verifier(etat):
+        final = {**(etat["final"] or {}), "garde_fou": None}
+        if garde_fous:
+            probleme = produit_douteux(_question(etat), trace(etat["messages"], limite=None))
+            if probleme:
+                final = {**final, **reponse_introuvable(probleme)}
+        return {"final": final}
+
     graphe = StateGraph(Etat)
+    graphe.add_node("refus_sante", refus_sante)
     graphe.add_node("modele", appeler_modele)
     graphe.add_node("outils", ToolNode(outils, handle_tool_errors=True))
     graphe.add_node("finir", finir)
-    graphe.add_edge(START, "modele")
+    graphe.add_node("verifier", verifier)
+    graphe.add_conditional_edges(START, entree, {"refus_sante": "refus_sante", "modele": "modele"})
     graphe.add_conditional_edges("modele", router, {"outils": "outils", "finir": "finir"})
     graphe.add_edge("outils", "modele")
-    graphe.add_edge("finir", END)
+    graphe.add_edge("finir", "verifier")
+    graphe.add_edge("verifier", END)
+    graphe.add_edge("refus_sante", END)
     return graphe.compile()
 
 
-def trace(messages):
+def trace(messages, limite=2000):
     etapes = []
     par_identifiant = {}
     for message in messages:
@@ -109,7 +137,10 @@ def trace(messages):
                 etapes.append(etape)
                 par_identifiant[appel.get("id")] = etape
         elif isinstance(message, ToolMessage) and message.tool_call_id in par_identifiant:
-            par_identifiant[message.tool_call_id]["resultat"] = str(message.content)[:2000]
+            resultat = str(message.content)
+            par_identifiant[message.tool_call_id]["resultat"] = (
+                resultat if limite is None else resultat[:limite]
+            )
     return etapes
 
 

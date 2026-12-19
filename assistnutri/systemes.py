@@ -101,8 +101,8 @@ class RAGSimple:
 class AgentOutils:
     nom = "agent"
 
-    def __init__(self, llm, base, appels_max=8):
-        self.graphe = construire_agent(llm, base, appels_max=appels_max)
+    def __init__(self, llm, base, appels_max=8, garde_fous=True):
+        self.graphe = construire_agent(llm, base, appels_max=appels_max, garde_fous=garde_fous)
 
     def __call__(self, question):
         return demander(self.graphe, question)

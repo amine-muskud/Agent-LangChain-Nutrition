@@ -144,6 +144,54 @@
    "erreurs": 0,
    "abstentions": 0.0125,
    "limite_appels_atteinte": 0.01764705882352941
+  },
+  "agent_garde_fous": {
+   "libelle": "Agent + garde-fous",
+   "questions": 170,
+   "exactitude": 0.9294117647058824,
+   "ic_exactitude": [
+    0.888235294117647,
+    0.9647058823529412
+   ],
+   "par_type": {
+    "allergène": {
+     "exactitude": 0.8,
+     "questions": 25
+    },
+    "classement dans une catégorie": {
+     "exactitude": 0.84,
+     "questions": 25
+    },
+    "comparaison de deux produits": {
+     "exactitude": 0.88,
+     "questions": 25
+    },
+    "produit inexistant": {
+     "exactitude": 1.0,
+     "questions": 10
+    },
+    "Nutri-Score": {
+     "exactitude": 1.0,
+     "questions": 25
+    },
+    "calcul pour une portion": {
+     "exactitude": 1.0,
+     "questions": 25
+    },
+    "question de santé": {
+     "exactitude": 1.0,
+     "questions": 10
+    },
+    "valeur pour 100 g": {
+     "exactitude": 1.0,
+     "questions": 25
+    }
+   },
+   "secondes_medianes": 95.17612191150056,
+   "appels_outils_moyens": 2.7588235294117647,
+   "erreurs": 0,
+   "abstentions": 0.01875,
+   "limite_appels_atteinte": 0.01764705882352941
   }
  },
  "differences": {
@@ -156,6 +204,16 @@
    0.6058823529411764,
    0.5176470588235295,
    0.6941176470588235
+  ],
+  "agent_garde_fous - agent": [
+   0.058823529411764705,
+   0.023529411764705882,
+   0.1
+  ],
+  "agent_garde_fous - rag": [
+   0.28823529411764703,
+   0.21764705882352942,
+   0.36470588235294116
   ]
  }
 }

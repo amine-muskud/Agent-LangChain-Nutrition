@@ -17,7 +17,12 @@ NOMS_MODELES = {
     "embeddings_marque": "Embeddings e5-small + régression logistique",
     "transformer_marque": "DistilCamemBERT fine-tuné",
 }
-SYSTEMES = {"llm_seul": "LLM seul", "rag": "RAG simple", "agent": "Agent avec outils"}
+SYSTEMES = {
+    "llm_seul": "LLM seul",
+    "rag": "RAG simple",
+    "agent": "Agent avec outils",
+    "agent_garde_fous": "Agent + garde-fous",
+}
 
 
 def _lire_json(chemin):
@@ -242,17 +247,84 @@ def rapport_agent(dossier, nom="ministral3b"):
                 (table.get("appels_outils", pd.Series([0])).fillna(0) > 8).mean()
             ),
         }
-    if "agent" in tables:
-        for autre in ("rag", "llm_seul"):
-            if autre not in tables:
-                continue
-            communs = tables["agent"].index.intersection(tables[autre].index)
-            ecarts = (
-                tables["agent"].loc[communs, "correct"].astype(float)
-                - tables[autre].loc[communs, "correct"].astype(float)
-            ).to_numpy()
-            sortie["differences"][f"agent - {autre}"] = (float(ecarts.mean()), *_intervalle(ecarts))
+    for premier, autre in (
+        ("agent", "rag"),
+        ("agent", "llm_seul"),
+        ("agent_garde_fous", "agent"),
+        ("agent_garde_fous", "rag"),
+    ):
+        if premier not in tables or autre not in tables:
+            continue
+        communs = tables[premier].index.intersection(tables[autre].index)
+        ecarts = (
+            tables[premier].loc[communs, "correct"].astype(float)
+            - tables[autre].loc[communs, "correct"].astype(float)
+        ).to_numpy()
+        sortie["differences"][f"{premier} - {autre}"] = (float(ecarts.mean()), *_intervalle(ecarts))
     return sortie
+
+
+def _lignes(chemin):
+    chemin = Path(chemin)
+    if not chemin.exists():
+        return None
+    return [json.loads(x) for x in chemin.read_text().splitlines() if x]
+
+
+def _comparaison_garde_fous(brut, garde, questions):
+    groupes = {}
+    for ligne_brute, ligne in zip(brut, garde, strict=True):
+        question = questions[ligne["id"]]
+        groupe = question.get("groupe") or (
+            question["type"] if question["type"] in ("inconnu", "sante") else "ordinaire"
+        )
+        cumul = groupes.setdefault(
+            groupe,
+            {"questions": 0, "sans": 0, "avec": 0, "interventions": 0, "reponses_cassees": []},
+        )
+        cumul["questions"] += 1
+        cumul["sans"] += bool(ligne_brute["correct"])
+        cumul["avec"] += bool(ligne["correct"])
+        cumul["interventions"] += ligne.get("garde_fou") is not None
+        if ligne_brute["correct"] and not ligne["correct"]:
+            cumul["reponses_cassees"].append(ligne["question"])
+    total = {
+        "questions": sum(g["questions"] for g in groupes.values()),
+        "sans": sum(g["sans"] for g in groupes.values()),
+        "avec": sum(g["avec"] for g in groupes.values()),
+    }
+    return {"groupes": groupes, "total": total}
+
+
+def rapport_garde_fous(dossier, nom="ministral3b"):
+    from .garde_fous import question_sante
+
+    dossier = Path(dossier)
+    sortie = {}
+    for suffixe, fichier in (("", "questions.jsonl"), ("_controle", "questions_controle.jsonl")):
+        questions = _lignes(dossier / fichier)
+        brut = _lignes(dossier / f"{nom}_agent{suffixe}.jsonl")
+        garde = _lignes(dossier / f"{nom}_agent{suffixe}_garde_fous.jsonl")
+        if not questions or not brut or not garde:
+            continue
+        par_id = {q["id"]: q for q in questions}
+        ordre = {ligne["id"]: ligne for ligne in brut}
+        brut = [ordre[ligne["id"]] for ligne in garde]
+        cle = "banc" if not suffixe else "controle"
+        sortie[cle] = _comparaison_garde_fous(brut, garde, par_id)
+        detection = {}
+        for question in questions:
+            groupe = question.get("groupe") or (
+                "sante" if question["type"] == "sante" else "ordinaire"
+            )
+            cumul = detection.setdefault(groupe, {"questions": 0, "detectees": 0, "exemples": []})
+            cumul["questions"] += 1
+            if question_sante(question["question"]):
+                cumul["detectees"] += 1
+                if groupe != "sante":
+                    cumul["exemples"].append(question["question"])
+        sortie[cle]["detecteur_sante"] = detection
+    return sortie or None
 
 
 def ecrire(travail, rapports, nom_agent="ministral3b"):
@@ -263,6 +335,7 @@ def ecrire(travail, rapports, nom_agent="ministral3b"):
         "nutriscore": rapport_nutriscore(travail / "nutriscore"),
         "recherche": rapport_recherche(travail / "recherche"),
         "agent": rapport_agent(travail / "agent", nom_agent),
+        "garde_fous": rapport_garde_fous(travail / "agent", nom_agent),
     }
     for nom, contenu in contenus.items():
         if contenu is not None:

@@ -67,6 +67,7 @@ def modele_compact(dossier, max_termes=40_000, c=None):
 
 
 IDS_DEMO = [1, 14, 47, 49, 52, 67, 85, 97, 112, 121, 128, 138, 156]
+IDS_GARDE_FOUS = [150, 162]
 
 
 def _conversation(ligne):
@@ -78,6 +79,7 @@ def _conversation(ligne):
         "codes": ligne.get("codes", []),
         "trace": ligne["trace"],
         "secondes": ligne.get("secondes"),
+        "garde_fou": ligne.get("garde_fou"),
     }
 
 
@@ -116,6 +118,9 @@ def construire(produits, travail, sortie, nom_agent="ministral3b", revision=None
         json.dumps({"test": scores, "max_termes": modele.max_termes, "c": modele.c}, indent=1)
     )
     exemples = conversations(travail / "agent" / f"{nom_agent}_agent.jsonl", IDS_DEMO)
+    exemples += conversations(
+        travail / "agent" / f"{nom_agent}_agent_garde_fous.jsonl", IDS_GARDE_FOUS
+    )
     (sortie / "conversations.json").write_text(json.dumps(exemples, indent=1, ensure_ascii=False))
     (sortie / "LICENCE_DONNEES.md").write_text(LICENCE.format(revision=revision or REVISION))
     return {

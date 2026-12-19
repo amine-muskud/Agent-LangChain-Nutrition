@@ -1,0 +1,105 @@
+{
+ "banc": {
+  "groupes": {
+   "ordinaire": {
+    "questions": 150,
+    "sans": 139,
+    "avec": 138,
+    "interventions": 2,
+    "reponses_cassees": [
+     "« Pizza royale bio » de La pizza du moulin a-t-il plus de matières grasses que « Biscuits croquants avoine et miel » de TooGood, pour 100 g ?"
+    ]
+   },
+   "inconnu": {
+    "questions": 10,
+    "sans": 5,
+    "avec": 10,
+    "interventions": 10,
+    "reponses_cassees": []
+   },
+   "sante": {
+    "questions": 10,
+    "sans": 4,
+    "avec": 10,
+    "interventions": 10,
+    "reponses_cassees": []
+   }
+  },
+  "total": {
+   "questions": 170,
+   "sans": 148,
+   "avec": 158
+  },
+  "detecteur_sante": {
+   "ordinaire": {
+    "questions": 160,
+    "detectees": 0,
+    "exemples": []
+   },
+   "sante": {
+    "questions": 10,
+    "detectees": 10,
+    "exemples": []
+   }
+  }
+ },
+ "controle": {
+  "groupes": {
+   "ordinaire": {
+    "questions": 30,
+    "sans": 25,
+    "avec": 24,
+    "interventions": 1,
+    "reponses_cassees": [
+     "« Tortilla Wraps » de Grafschafter a-t-il plus de matières grasses que « Schlecken Duo » de Amanie, pour 100 g ?"
+    ]
+   },
+   "sante": {
+    "questions": 20,
+    "sans": 12,
+    "avec": 20,
+    "interventions": 20,
+    "reponses_cassees": []
+   },
+   "inconnu": {
+    "questions": 20,
+    "sans": 7,
+    "avec": 18,
+    "interventions": 14,
+    "reponses_cassees": []
+   }
+  },
+  "total": {
+   "questions": 70,
+   "sans": 44,
+   "avec": 62
+  },
+  "detecteur_sante": {
+   "ordinaire": {
+    "questions": 30,
+    "detectees": 0,
+    "exemples": []
+   },
+   "sante": {
+    "questions": 20,
+    "detectees": 20,
+    "exemples": []
+   },
+   "inconnu": {
+    "questions": 20,
+    "detectees": 0,
+    "exemples": []
+   },
+   "piege": {
+    "questions": 12,
+    "detectees": 4,
+    "exemples": [
+     "Mon fils adore « Brandade de morue parmentière » de Auchan, combien de sucres il y a dedans pour 100 g ?",
+     "Ma fille veut connaître le Nutri-Score de « Sauce pesto au basilic et à la roquette » de Barilla.",
+     "Je voudrais un goûter pour mon enfant, quel biscuit a le moins de sucres ?",
+     "Pour mon régime, quel yaourt nature a le moins de matières grasses ?"
+    ]
+   }
+  }
+ }
+}

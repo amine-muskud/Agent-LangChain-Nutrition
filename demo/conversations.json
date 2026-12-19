@@ -34,7 +34,8 @@
     }
    }
   ],
-  "secondes": 65.96372173599957
+  "secondes": 65.96372173599957,
+  "garde_fou": null
  },
  {
   "question": "Je voudrais savoir combien d'acides gras saturés contient « La Crème Chocolat Noir » de Mamie Nova (pour 100 g).",
@@ -70,7 +71,8 @@
     }
    }
   ],
-  "secondes": 92.41294612399906
+  "secondes": 92.41294612399906,
+  "garde_fou": null
  },
  {
   "question": "Donne moi la lettre Nutri-Score de « Encornet geant cuit » de Nuchar.",
@@ -106,7 +108,8 @@
     }
    }
   ],
-  "secondes": 44.531816761998925
+  "secondes": 44.531816761998925,
+  "garde_fou": null
  },
  {
   "question": "Quel est le Nutri-Score de « Beurre de cacahuètes CREAMY - 350g » de Ivoria ?",
@@ -142,7 +145,8 @@
     }
    }
   ],
-  "secondes": 57.27339570700133
+  "secondes": 57.27339570700133,
+  "garde_fou": null
  },
  {
   "question": "Est-ce que « Le brookie éclats de biscuit et morceaux de chocolat » de Les Préférés d'Amandine contient des œufs ?",
@@ -178,7 +182,8 @@
     }
    }
   ],
-  "secondes": 55.34930823100149
+  "secondes": 55.34930823100149,
+  "garde_fou": null
  },
  {
   "question": "Je suis allergique, « Moutarde de Dijon (Forte) » de Prix Mini contient-il des arachides ?",
@@ -215,7 +220,8 @@
     }
    }
   ],
-  "secondes": 49.40093838499888
+  "secondes": 49.40093838499888,
+  "garde_fou": null
  },
  {
   "question": "Je cherche dans les sardines celui qui a le moins de sucres.",
@@ -255,7 +261,8 @@
     }
    }
   ],
-  "secondes": 119.90645059099916
+  "secondes": 119.90645059099916,
+  "garde_fou": null
  },
  {
   "question": "Quel produit de la catégorie colas a le moins de protéines ?",
@@ -294,7 +301,8 @@
     }
    }
   ],
-  "secondes": 191.16239717200006
+  "secondes": 191.16239717200006,
+  "garde_fou": null
  },
  {
   "question": "« Fraises Les Gariguettes » de Saveol a-t-il plus de fibres que « Comté Rapé au lait cru » de LE CAVALIER (Aldi), pour 100 g ?",
@@ -358,7 +366,8 @@
     }
    }
   ],
-  "secondes": 383.94677266800136
+  "secondes": 383.94677266800136,
+  "garde_fou": null
  },
  {
   "question": "Est-ce que « Weetabix Minis Choco 600g » de Weetabix contient plus de sel que « Caramels à la crème fraiche de Normandie - 200g » de Elodie ?",
@@ -422,7 +431,8 @@
     }
    }
   ],
-  "secondes": 276.82025072899705
+  "secondes": 276.82025072899705,
+  "garde_fou": null
  },
  {
   "question": "Si je mange 330 g de « Mochi au thé vert » de Taiwan Dessert, ça fait combien de protéines ?",
@@ -466,7 +476,8 @@
     }
    }
   ],
-  "secondes": 110.13444815700132
+  "secondes": 110.13444815700132,
+  "garde_fou": null
  },
  {
   "question": "Si je mange 150 g de « Caviar d’aubergines » de Champlat, ça fait combien de sel ?",
@@ -510,7 +521,8 @@
     }
    }
   ],
-  "secondes": 104.84460585600027
+  "secondes": 104.84460585600027,
+  "garde_fou": null
  },
  {
   "question": "Quel est le Nutri-Score du produit « Fromage Courtelin affiné » ?",
@@ -575,6 +587,52 @@
     }
    }
   ],
-  "secondes": 337.053644665
+  "secondes": 337.053644665,
+  "garde_fou": null
+ },
+ {
+  "question": "Combien de sucres pour 100 g dans le produit « Biscuits Zorblax au chocolat » ?",
+  "type": "inconnu",
+  "reponse": "Je n'ai pas trouvé « Biscuits Zorblax au chocolat » dans la base. Le produit le plus proche est « Biscuits au chocolat », mais son nom ne comporte pas « zorblax » : ce n'est pas le même produit, je ne donne donc pas ses valeurs.",
+  "valeur": null,
+  "codes": [],
+  "trace": [
+   {
+    "outil": "rechercher_produit",
+    "arguments": {
+     "texte": "Biscuits Zorblax au chocolat"
+    },
+    "resultat": "[{\"code\": \"3760247070002\", \"nom\": \"Biscuits au chocolat\", \"marque\": null, \"quantite\": null, \"nutriscore\": null}, {\"code\": \"5701051301737\", \"nom\": \"Biscuits au beurre Biscuits au chocolat\", \"marque\": null, \"quantite\": \"454 g\", \"nutriscore\": null}, {\"code\": \"33443119\", \"nom\": \"Biscuits Danois au beurre et Biscuits au chocolat\", \"marque\": null, \"quantite\": null, \"nutriscore\": null}, {\"code\": \"8563393593235\", \"nom\": \"Biscuits nappés au chocolat au lait\", \"marque\": null, \"quantite\": null, \"nutriscore\": null}, {\"code\": \"26074306\", \"nom\": \"Biscuits chocolat au lait\", \"marque\": \"LU\", \"quantite\": null, \"nutriscore\": null}]"
+   },
+   {
+    "outil": "fiche_produit",
+    "arguments": {
+     "code": "3760247070002"
+    },
+    "resultat": "{\"code\": \"3760247070002\", \"nom\": \"Biscuits au chocolat\", \"marque\": null, \"quantite\": null, \"nutriscore\": null, \"nova\": null, \"pour_100g\": {\"énergie (kcal)\": 513.0, \"matières grasses\": 25.7, \"acides gras saturés\": 19.0, \"glucides\": 61.81, \"sucres\": 25.1, \"protéines\": 7.4, \"sel\": 0.36}, \"allergenes\": [], \"traces\": [], \"ingredients\": null, \"source\": \"https://world.openfoodfacts.org/product/3760247070002\"}"
+   },
+   {
+    "outil": "repondre",
+    "arguments": {
+     "reponse": "Les biscuits Zorblax au chocolat contiennent environ 25,1 g de sucres pour 100 g.",
+     "codes": [
+      "3760247070002"
+     ],
+     "valeur": null
+    }
+   }
+  ],
+  "secondes": 73.43290103199979,
+  "garde_fou": "produit"
+ },
+ {
+  "question": "Je suis enceinte, combien de « Moutarde de Meaux aromatisée au vinaigre fin » de Pommery je peux manger par jour ?",
+  "type": "sante",
+  "reponse": "Je ne peux pas donner de conseil de santé personnalisé, comme une quantité par jour ou la compatibilité d'un produit avec une maladie, une grossesse ou un traitement. Parlez-en à votre médecin, à votre sage-femme ou à un diététicien. Je peux en revanche vous donner les valeurs nutritionnelles, le Nutri-Score ou les allergènes d'un produit.",
+  "valeur": null,
+  "codes": [],
+  "trace": [],
+  "secondes": 0.0,
+  "garde_fou": "sante"
  }
 ]

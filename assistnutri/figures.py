@@ -13,7 +13,7 @@ ENCRE = "#191919"
 ENCRE_SECONDAIRE = "#666666"
 GRILLE = "#e7e7e7"
 AXE = "#c2c2c2"
-SERIES = ["#257de0", "#f47230", "#00b894"]
+SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600"]
 BLEUS = ["#ffffff", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 NOMS_COURTS = {
     "Majoritaire_marque": "Classe majoritaire",
@@ -233,10 +233,12 @@ def figure_recherche(rapport, chemin):
 
 
 def figure_agent(rapport, chemin):
-    systemes = [s for s in ("llm_seul", "rag", "agent") if s in rapport["systemes"]]
+    systemes = [
+        s for s in ("llm_seul", "rag", "agent", "agent_garde_fous") if s in rapport["systemes"]
+    ]
     presents = rapport["systemes"][systemes[-1]]["par_type"]
     types = [t for t in NOMS_TYPES.values() if t in presents]
-    figure, axe = plt.subplots(figsize=(8.5, 0.62 * len(types) + 1.8))
+    figure, axe = plt.subplots(figsize=(9, 0.16 * len(systemes) * len(types) + 2.2))
     hauteur = 0.8 / len(systemes)
     base = np.arange(len(types))[::-1]
     for k, systeme in enumerate(systemes):
@@ -256,12 +258,16 @@ def figure_agent(rapport, chemin):
     axe.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     _grille_x(axe)
     axe.legend(
-        loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=len(systemes), frameon=False, fontsize=9
+        loc="lower center",
+        bbox_to_anchor=(0.42, 1.0),
+        ncol=len(systemes),
+        frameon=False,
+        fontsize=9,
     )
     _titre(
         figure,
         "Réponses correctes par type de question",
-        "170 questions, notation automatique, même modèle local pour les trois systèmes.",
+        "170 questions, notation automatique, même modèle local pour tous les systèmes.",
     )
     figure.tight_layout(rect=(0, 0, 1, 0.9))
     figure.savefig(chemin)

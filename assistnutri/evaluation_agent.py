@@ -91,3 +91,20 @@ def resume(chemins):
         questions=("correct", "size"),
     )
     return par_type, global_
+
+
+def appliquer_garde_fous(questions, entree, sortie, rechercher=None):
+    from .garde_fous import appliquer
+
+    lignes = []
+    for brut in Path(entree).read_text().splitlines():
+        if not brut:
+            continue
+        ligne = json.loads(brut)
+        question = questions[ligne["id"]]
+        nouvelle = {**ligne, **appliquer(question["question"], ligne, rechercher)}
+        if nouvelle.get("garde_fou") == "sante":
+            nouvelle.update(erreur=None, secondes=0.0)
+        nouvelle["correct"] = nouvelle.get("erreur") is None and bool(noter(question, nouvelle))
+        lignes.append(json.dumps(nouvelle, ensure_ascii=False, default=str))
+    Path(sortie).write_text("\n".join(lignes) + "\n")

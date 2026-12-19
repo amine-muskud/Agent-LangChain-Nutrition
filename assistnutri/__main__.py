@@ -42,7 +42,7 @@ def _systeme(nom, llm, base):
         return systemes.LLMSeul(llm)
     if nom == "rag":
         return systemes.RAGSimple(llm, base)
-    return systemes.AgentOutils(llm, base)
+    return systemes.AgentOutils(llm, base, garde_fous=False)
 
 
 def commande_banc_agent(arguments):
@@ -76,6 +76,38 @@ def commande_banc_agent(arguments):
     else:
         for nom in arguments.systemes:
             lancer(nom)
+
+
+def commande_garde_fous(arguments):
+    from . import banc_agent, evaluation_agent, systemes
+    from .agent import creer_llm
+    from .base import BaseProduits
+
+    chemin_questions = TRAVAIL / "agent" / "questions_controle.jsonl"
+    base = BaseProduits(str(DONNEES / "produits.parquet"))
+    if not chemin_questions.exists():
+        evaluation_agent.sauver_questions(banc_agent.generer_controle(base), chemin_questions)
+    questions = [
+        q for q in evaluation_agent.charger_questions(chemin_questions) if q["type"] != "piege"
+    ]
+    evaluation_agent.lancer(
+        systemes.AgentOutils(creer_llm(), base, garde_fous=False),
+        questions,
+        TRAVAIL / "agent" / f"{arguments.nom}_agent_controle.jsonl",
+        journal=lambda message: print("controle", message, flush=True),
+        travailleurs=arguments.travailleurs_agent,
+    )
+    dossier = TRAVAIL / "agent"
+    for fichier_questions, suffixe in (
+        ("questions.jsonl", ""),
+        ("questions_controle.jsonl", "_controle"),
+    ):
+        evaluation_agent.appliquer_garde_fous(
+            {q["id"]: q for q in evaluation_agent.charger_questions(dossier / fichier_questions)},
+            dossier / f"{arguments.nom}_agent{suffixe}.jsonl",
+            dossier / f"{arguments.nom}_agent{suffixe}_garde_fous.jsonl",
+            rechercher=base.rechercher,
+        )
 
 
 def commande_demander(arguments):
@@ -125,6 +157,10 @@ def main():
     banc.add_argument("--paralleles", action="store_true")
     banc.add_argument("--travailleurs-agent", type=int, default=1)
     banc.set_defaults(fonction=commande_banc_agent)
+    garde = sous.add_parser("garde-fous")
+    garde.add_argument("--nom", default="local")
+    garde.add_argument("--travailleurs-agent", type=int, default=1)
+    garde.set_defaults(fonction=commande_garde_fous)
     demander = sous.add_parser("demander")
     demander.add_argument("question")
     demander.set_defaults(fonction=commande_demander)

@@ -74,7 +74,15 @@ def afficher_trace(trace):
                     st.text(resultat[:1500])
 
 
+GARDE_FOUS = {
+    "sante": "Garde-fou santé : question de santé personnelle détectée avant l'appel au modèle.",
+    "produit": "Garde-fou produit : le produit utilisé ne correspond pas au nom demandé.",
+}
+
+
 def afficher_reponse(reponse):
+    if reponse.get("garde_fou") in GARDE_FOUS:
+        st.warning(GARDE_FOUS[reponse["garde_fou"]])
     st.markdown(reponse.get("reponse") or "_Pas de réponse._")
     details = []
     if reponse.get("valeur") not in (None, ""):

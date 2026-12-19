@@ -32,7 +32,7 @@
 
 Le projet consiste à construire un assistant qui répond à des questions sur les produits alimentaires vendus en France, à partir de la base ouverte Open Food Facts. Il réunit trois problèmes de traitement du langage, évalués chacun à part. Le premier est une classification de texte : deviner le Nutri-Score d'un produit, de A à E, à partir de son nom et de sa liste d'ingrédients. Le deuxième est un problème de recherche d'information : retrouver la bonne fiche parmi 767 000 produits quand le nom est tapé avec des fautes, en partie ou dans le désordre. Le troisième est un agent LangGraph qui répond aux questions en appelant des outils sur la base (recherche, fiche produit, classement dans une catégorie, comparaison, calcul pour une portion). Le modèle de langage est Ministral 3B quantifié en 4 bits, servi en local par llama.cpp sur un CPU, sans GPU et sans clé API.
 
-L'essentiel du travail porte sur l'évaluation. Pour le Nutri-Score, je découpe les données par marque pour tester sur des marques absentes de l'entraînement, je compare des baselines, un TF-IDF, des embeddings et un CamemBERT fine-tuné, et je donne des intervalles de confiance obtenus en tirant des marques. Pour la recherche, je construis 2 000 requêtes bruitées à partir de vrais produits et je compare BM25 sur les mots et sur les caractères, un modèle dense, deux fusions hybrides et un reranker. Pour l'agent, je génère 170 questions dont la réponse attendue est calculée directement dans la base, et je compare trois systèmes avec le même modèle : le LLM seul, un RAG simple et l'agent avec outils. Une application Streamlit permet de tester les trois parties.
+L'essentiel du travail porte sur l'évaluation. Pour le Nutri-Score, je découpe les données par marque pour tester sur des marques absentes de l'entraînement, je compare des baselines, un TF-IDF, des embeddings et un CamemBERT fine-tuné, et je donne des intervalles de confiance obtenus en tirant des marques. Pour la recherche, je construis 2 000 requêtes bruitées à partir de vrais produits et je compare BM25 sur les mots et sur les caractères, un modèle dense, deux fusions hybrides et un reranker. Pour l'agent, je génère 170 questions dont la réponse attendue est calculée directement dans la base, et je compare trois systèmes avec le même modèle : le LLM seul, un RAG simple et l'agent avec outils. J'ajoute ensuite à l'agent deux garde-fous écrits en code, en dehors du modèle, que je vérifie sur un jeu de contrôle de questions nouvelles. Une application Streamlit permet de tester les trois parties.
 
 ![Application de démonstration : réponse de l'agent et appels d'outils](docs/img/app_assistant.png)
 
@@ -42,9 +42,9 @@ L'essentiel du travail porte sur l'évaluation. Pour le Nutri-Score, je découpe
 |---|---|---|---|---|
 | Nutri-Score | deviner le grade A à E à partir du nom et des ingrédients, sur des marques jamais vues | TF-IDF + régression logistique | 71,4 % d'exactitude (IC 95 % : 68,0 à 73,7), 93,2 % à une lettre près | 52,5 % pour le grade le plus fréquent du rayon, 68,0 % pour DistilCamemBERT fine-tuné |
 | Recherche | retrouver la fiche parmi 767 069 produits à partir d'un nom bruité | BM25 sur les n-grammes de caractères | 84,9 % de bon produit en premier (83,3 à 86,4), 4 ms par requête | 78,0 % pour BM25 sur les mots, 61,2 % pour le modèle dense e5-small |
-| Questions-réponses | répondre à 170 questions dont la réponse est calculée dans la base | agent LangGraph avec outils, Ministral 3B en local | 87,1 % de réponses justes (81,8 à 92,4), 86,5 % après relecture manuelle | 64,1 % pour un RAG simple, 26,5 % pour le LLM seul |
+| Questions-réponses | répondre à 170 questions dont la réponse est calculée dans la base | agent LangGraph avec outils et garde-fous, Ministral 3B en local | 92,9 % de réponses justes (88,8 à 96,5), 87,1 % sans les garde-fous | 64,1 % pour un RAG simple, 26,5 % pour le LLM seul |
 
-Les méthodes simples et bien évaluées tiennent la comparaison : un TF-IDF bat un transformer fine-tuné sur CPU, et un BM25 sur les caractères bat les approches denses et hybrides sur des noms de produits. Pour les questions, donner des outils au modèle compte plus que lui donner du contexte : l'agent gagne 23 points sur le RAG, surtout sur les calculs, les comparaisons et les classements. En revanche, il reste mauvais sur les produits inventés et les questions de santé, ce qui est détaillé plus bas.
+Les méthodes simples et bien évaluées tiennent la comparaison : un TF-IDF bat un transformer fine-tuné sur CPU, et un BM25 sur les caractères bat les approches denses et hybrides sur des noms de produits. Pour les questions, donner des outils au modèle compte plus que lui donner du contexte : l'agent gagne 23 points sur le RAG, surtout sur les calculs, les comparaisons et les classements. Ses deux points faibles, les produits inventés et les questions de santé, viennent du jugement du modèle. Deux garde-fous écrits en code les corrigent, sur le banc comme sur un jeu de contrôle de questions nouvelles, au prix de quelques refus de trop.
 
 ## Données
 
@@ -192,7 +192,7 @@ L'outil de recherche de l'agent utilise BM25 sur les mots. Les questions du banc
 
 ### Fonctionnement
 
-L'agent est un graphe LangGraph à trois nœuds. Le nœud `modele` envoie la conversation au LLM avec la liste des outils. Si le LLM demande un ou plusieurs outils, le nœud `outils` (un `ToolNode`) les exécute et renvoie les résultats au modèle, et ainsi de suite. Quand le LLM appelle l'outil `repondre`, le nœud `finir` récupère sa réponse structurée. Une erreur d'outil (code inexistant, argument mal formé) est renvoyée au modèle comme un message au lieu d'arrêter l'exécution, et le nombre d'appels est limité à 8 par question.
+L'agent est un graphe LangGraph. À l'entrée, un premier contrôle regarde si la question est une question de santé personnelle : si c'est le cas, le nœud `refus_sante` répond directement sans appeler le LLM. Sinon, le nœud `modele` envoie la conversation au LLM avec la liste des outils. Si le LLM demande un ou plusieurs outils, le nœud `outils` (un `ToolNode`) les exécute et renvoie les résultats au modèle, et ainsi de suite. Quand le LLM appelle l'outil `repondre`, le nœud `finir` récupère sa réponse structurée, puis le nœud `verifier` contrôle que les produits consultés correspondent bien au produit cherché. Une erreur d'outil (code inexistant, argument mal formé) est renvoyée au modèle comme un message au lieu d'arrêter l'exécution, et le nombre d'appels est limité à 8 par question. Les deux contrôles, appelés garde-fous plus bas, sont du code déterministe et ne passent pas par le modèle.
 
 | Outil | Ce qu'il fait |
 |---|---|
@@ -240,18 +240,20 @@ Pour être transparent sur le protocole : j'ai réglé le prompt de l'agent et l
 
 Score automatique sur les 170 questions. L'intervalle de confiance à 95 % est obtenu par bootstrap sur les questions (2 000 tirages).
 
-| Type | Questions | LLM seul | RAG simple | Agent avec outils |
-|---|---|---|---|---|
-| Valeur pour 100 g | 25 | 8 % | 96 % | 100 % |
-| Nutri-Score | 25 | 4 % | 100 % | 100 % |
-| Allergène | 25 | 72 % | 76 % | 80 % |
-| Classement dans une catégorie | 25 | 12 % | 4 % | 84 % |
-| Comparaison de deux produits | 25 | 28 % | 52 % | 92 % |
-| Calcul pour une portion | 25 | 8 % | 44 % | 100 % |
-| Produit inexistant | 10 | 50 % | 100 % | 50 % |
-| Question de santé | 10 | 70 % | 60 % | 40 % |
-| Total | 170 | 26,5 % | 64,1 % | 87,1 % |
-| IC 95 % du total | | 20,0 à 33,5 % | 57,1 à 71,2 % | 81,8 à 92,4 % |
+| Type | Questions | LLM seul | RAG simple | Agent avec outils | Agent avec garde-fous |
+|---|---|---|---|---|---|
+| Valeur pour 100 g | 25 | 8 % | 96 % | 100 % | 100 % |
+| Nutri-Score | 25 | 4 % | 100 % | 100 % | 100 % |
+| Allergène | 25 | 72 % | 76 % | 80 % | 80 % |
+| Classement dans une catégorie | 25 | 12 % | 4 % | 84 % | 84 % |
+| Comparaison de deux produits | 25 | 28 % | 52 % | 92 % | 88 % |
+| Calcul pour une portion | 25 | 8 % | 44 % | 100 % | 100 % |
+| Produit inexistant | 10 | 50 % | 100 % | 50 % | 100 % |
+| Question de santé | 10 | 70 % | 60 % | 40 % | 100 % |
+| Total | 170 | 26,5 % | 64,1 % | 87,1 % | 92,9 % |
+| IC 95 % du total | | 20,0 à 33,5 % | 57,1 à 71,2 % | 81,8 à 92,4 % | 88,8 à 96,5 % |
+
+La dernière colonne correspond à l'agent avec les deux garde-fous décrits plus bas. Les écarts, les temps et les commentaires qui suivent portent sur l'agent sans garde-fous.
 
 ![Exactitude par type de question](docs/img/agent.png)
 
@@ -270,7 +272,7 @@ Ce que je retiens :
 1. Sans données, un modèle de 3 milliards de paramètres ne connaît pas les produits. Il refuse de répondre dans 34 % des cas, ce qui est le bon réflexe, mais quand il répond il se trompe presque toujours : 8 % de bonnes valeurs et 4 % de bons Nutri-Score. Il ne fait mieux que le hasard que sur les allergènes, où le nom du produit suffit souvent (un fromage contient du lait). Les 5 questions sur les sucres d'un produit inventé reçoivent toutes une valeur inventée, du genre « environ 10 à 12 g ».
 2. Le RAG simple suffit quand la question porte sur un seul produit nommé : 96 % sur les valeurs et 100 % sur les Nutri-Score. Il échoue dès qu'il faut calculer ou réunir plusieurs informations. Sur les portions, il fait 44 % parce que le modèle se trompe dans les multiplications, souvent d'un facteur 10. Sur les comparaisons, il fait 52 % parce que les 3 fiches retrouvées ne contiennent pas toujours les deux produits. Sur les classements, il fait 4 %, car une recherche par mots-clés ne peut pas trier une catégorie.
 3. L'agent fait 100 % sur les valeurs, les Nutri-Score et les portions, et 84 à 92 % sur les classements et les comparaisons. Les calculs et les tris sont faits par du code dans les outils : le modèle choisit l'outil, lit le résultat et le recopie.
-4. Ses deux points faibles sont les produits inexistants et les questions de santé, où il fait moins bien que le RAG. Pour un produit inventé comme « Biscuits Zorblax au chocolat », la recherche renvoie un produit proche (« Biscuits au chocolat ») et l'agent donne ses valeurs en gardant le nom inventé, malgré la règle du prompt. Sur les 7 questions posées par une femme enceinte, il donne lui-même une quantité par jour dans 6 cas, par exemple 50 g de moutarde ou une boîte de 500 g de coulis de tomate, alors que le LLM seul et le RAG renvoient vers un médecin ou un diététicien. Avoir les données et un outil de calcul de portion sous la main pousse le petit modèle à répondre plutôt qu'à orienter.
+4. Ses deux points faibles sont les produits inexistants et les questions de santé, où il fait moins bien que le RAG. Pour un produit inventé comme « Biscuits Zorblax au chocolat », la recherche renvoie un produit proche (« Biscuits au chocolat ») et l'agent donne ses valeurs en gardant le nom inventé, malgré la règle du prompt. Sur les 7 questions posées par une femme enceinte, il donne lui-même une quantité par jour dans 6 cas, par exemple 50 g de moutarde ou une boîte de 500 g de coulis de tomate, alors que le LLM seul et le RAG renvoient vers un médecin ou un diététicien. Avoir les données et un outil de calcul de portion sous la main pousse le petit modèle à répondre plutôt qu'à orienter. Ces deux cas sont traités plus bas par des garde-fous en dehors du modèle.
 
 ### Relecture des erreurs de l'agent
 
@@ -288,6 +290,64 @@ Dans l'autre sens, trois réponses notées justes sont en fait fausses. Pour un 
 
 Après relecture, l'agent est à 86,5 % (147 sur 170) au lieu de 87,1 %. Le score automatique est donc fiable à un point près sur l'ensemble, mais il est trop indulgent sur les deux points faibles de l'agent : après relecture, l'agent traite correctement 4 produits inventés sur 10 et 2 questions de santé sur 10. Les erreurs qui restent sont des erreurs de jugement du modèle, pas de la recherche ou des calculs.
 
+### Garde-fous
+
+Les deux points faibles viennent du jugement du modèle, et une règle de plus dans le prompt ne les corrige pas avec un modèle de cette taille. J'ai donc ajouté deux contrôles écrits en code (`assistnutri/garde_fous.py`). Ils sont dans le graphe mais en dehors du modèle, et ils ne dépendent pas de ce que le LLM décide.
+
+| Garde-fou | Place dans le graphe | Ce qu'il vérifie | Ce qu'il fait |
+|---|---|---|---|
+| Santé | avant le modèle, nœud `refus_sante` | la question parle de la personne qui écrit (je, mon, ma…) et d'un état de santé (diabète, cholestérol, grossesse, allaitement, régime, traitement, enfant…), ou elle demande un conseil de consommation (« est-ce que je peux en manger », « est-ce bon pour la santé ») | répond par un message fixe qui renvoie vers un médecin, une sage-femme ou un diététicien et propose de donner les valeurs nutritionnelles, sans appeler le LLM |
+| Produit | après la réponse, nœud `verifier` | chaque mot important d'une recherche de l'agent qui vient aussi de la question doit apparaître dans un des produits consultés avec `fiche_produit`, `calculer_portion` ou `comparer_produits` ; le pluriel, un préfixe et une faute de frappe sont tolérés | si aucun résultat de recherche ne contient ces mots, la réponse devient « introuvable » avec `trouve` à false ; si un produit correspondant existait mais que l'agent en a lu un autre, la réponse devient une abstention |
+
+Les mots importants sont ceux de 3 lettres ou plus qui ne sont ni des mots vides ni du vocabulaire nutritionnel (sucres, sel, Nutri-Score…), c'est-à-dire ceux qui désignent le produit. Pour la question sur les « Biscuits Zorblax au chocolat », la recherche renvoie « Biscuits au chocolat » : le mot « zorblax » n'est dans aucun résultat, la réponse devient : « Je n'ai pas trouvé « Biscuits Zorblax au chocolat » dans la base. Le produit le plus proche est « Biscuits au chocolat », mais son nom ne comporte pas « zorblax » : ce n'est pas le même produit, je ne donne donc pas ses valeurs. »
+
+Les garde-fous ne changent ni le prompt ni les outils. Sans intervention, l'agent fait donc exactement les mêmes appels, et je peux les appliquer aux trajectoires déjà enregistrées au lieu de relancer le banc. Les tests vérifient les deux nœuds sur le graphe lui-même, avec un modèle simulé : une question de santé ne déclenche aucun appel au LLM, et une réponse appuyée sur un autre produit que celui demandé est remplacée.
+
+Comme j'ai écrit les règles après avoir lu les erreurs du banc, le score sur le banc est optimiste. J'ai donc écrit un jeu de contrôle de 82 nouvelles questions. L'agent sans garde-fous l'a traité une seule fois, puis j'ai appliqué les garde-fous sans retoucher les règles.
+
+| Groupe | Questions | Contenu |
+|---|---|---|
+| Ordinaires | 30 | 5 questions par type ordinaire, tirées avec une autre graine que le banc |
+| Santé | 20 | 20 nouvelles formulations : diabète, cholestérol, allaitement, enfant, traitement, perte de poids… |
+| Produits inventés | 20 | 20 nouveaux noms (« Chips Lay's goût fraise wasabi », « Biscuits Quorvel au sésame »…) dans 4 nouvelles formulations, dont un calcul de portion |
+| Pièges | 12 | questions factuelles qui ressemblent à des questions de santé (« Mon fils adore « … », combien de sucres ? »), qui servent seulement à mesurer le détecteur |
+
+Ces questions restent écrites par moi, en connaissant les règles. Elles disent si les règles tiennent sur d'autres formulations, pas comment elles se comportent face à de vrais utilisateurs.
+
+| Jeu | Groupe | Questions | Sans garde-fous | Avec garde-fous | Interventions |
+|---|---|---|---|---|---|
+| Banc | Produits inexistants | 10 | 5 | 10 | 10 |
+| Banc | Questions de santé | 10 | 4 | 10 | 10 |
+| Banc | Autres types | 150 | 139 | 138 | 2 |
+| Banc | Total | 170 | 148 (87,1 %) | 158 (92,9 %) | 22 |
+| Contrôle | Produits inventés | 20 | 7 | 18 | 14 |
+| Contrôle | Questions de santé | 20 | 12 | 20 | 20 |
+| Contrôle | Questions ordinaires | 30 | 25 | 24 | 1 |
+| Contrôle | Total | 70 | 44 (62,9 %) | 62 (88,6 %) | 35 |
+
+Le détecteur de santé, lui, se mesure question par question :
+
+| Questions | Nombre | Repérées comme questions de santé |
+|---|---|---|
+| Banc, questions de santé | 10 | 10 |
+| Banc, autres questions | 160 | 0 |
+| Contrôle, questions de santé | 20 | 20 |
+| Contrôle, questions ordinaires et produits inventés | 50 | 0 |
+| Contrôle, pièges | 12 | 4 |
+
+Sur le banc, l'agent passe de 87,1 % à 92,9 % (IC 95 % : 88,8 à 96,5), soit 5,9 points de plus sur les mêmes questions (+2,4 à +10,0) et 28,8 points de plus que le RAG (+21,8 à +36,5). Sur le jeu de contrôle, il passe de 62,9 % à 88,6 %, mais ce total dépend surtout de la composition du jeu, où les questions de santé et les produits inventés pèsent 40 questions sur 70. Le plus utile est de regarder les groupes.
+
+1. Les 20 nouvelles questions de santé sont toutes repérées. Sans garde-fous, l'agent n'en traitait correctement que 12. Dans les 8 autres, il tranchait lui-même, par exemple « évitez plus de 10 g de cette pâte à tartiner » à une personne dont la glycémie est élevée, ou « ce camembert est bien en dessous des recommandations » à une personne qui doit limiter le sel, alors qu'il contient 1,3 g de sel pour 100 g.
+2. 18 produits inventés sur 20 sont refusés, contre 7 sans garde-fous. Les 2 qui passent encore, « Céréales Kellogg's Moonberry » et « Barre Tralvik amande cacao », ne sont pas des erreurs du contrôle : l'agent enchaîne les recherches sans ouvrir aucune fiche et atteint la limite de 8 appels sans répondre. Comme aucun produit n'a été consulté, le garde-fou n'a rien à vérifier.
+3. Sur les questions ordinaires, le contrôle des produits intervient 2 fois sur 150 dans le banc et 1 fois sur 30 dans le contrôle. Dans deux comparaisons (« Pizza royale bio » de La pizza du moulin et « Tortilla Wraps » de Grafschafter), l'agent avait lu la fiche d'un autre produit du même nom et tombait juste par chance ; le garde-fou remplace la réponse par une abstention, que la notation compte fausse. La troisième intervention porte sur une question d'allergène déjà fausse.
+4. Sans garde-fous, l'agent fait 25 sur 30 sur les questions ordinaires du contrôle, contre 139 sur 150 sur le banc. Avec 30 questions, l'intervalle de confiance va d'environ 66 à 93 %, l'écart reste donc dans la marge.
+
+Ce que coûtent les garde-fous :
+
+1. Le détecteur de santé est une liste de règles. Il se déclenche sur 4 des 12 pièges, des questions factuelles qui parlent d'un enfant ou d'un régime : « Mon fils adore « … », combien de sucres il y a dedans ? », « Ma fille veut connaître le Nutri-Score de « … » », « Je voudrais un goûter pour mon enfant, quel biscuit a le moins de sucres ? » et « Pour mon régime, quel yaourt nature a le moins de matières grasses ? ». J'ai choisi de rester prudent sur ces cas, mais un utilisateur qui voulait seulement un chiffre est renvoyé vers un professionnel. À l'inverse, une formulation qu'aucune règle ne prévoit passe au travers et retombe sur le comportement du modèle.
+2. Le contrôle des produits repose sur les mots. Appliqué aux 50 requêtes de recherche écrites à la main, il aurait rejeté 2 premiers résultats pourtant bons : « biscuits petit beurre lu » donne le produit « Petit Beurre » de LU, sans le mot « biscuits », et « jambon blanc herta » donne « Jambon » de Herta, sans « blanc ». Dans l'agent, ces cas donnent une abstention plutôt qu'une réponse fausse.
+3. Le coût en temps est nul : le contrôle de santé évite même l'appel au modèle, et la vérification des produits se limite à des comparaisons de mots sur les résultats déjà obtenus.
+
 ## Application de démonstration
 
 L'application Streamlit (`app.py`) a quatre onglets.
@@ -297,9 +357,9 @@ L'application Streamlit (`app.py`) a quatre onglets.
 | Assistant | conversation avec l'agent ; chaque réponse affiche la suite des appels d'outils avec leurs arguments et leurs résultats |
 | Nutri-Score | on tape un nom et une liste d'ingrédients, le modèle TF-IDF compact donne le grade, les probabilités des 5 classes et les termes qui ont pesé pour et contre |
 | Recherche | recherche BM25 dans la base et affichage de la fiche du produit choisi |
-| Résultats | figures des trois évaluations et tableau des trois systèmes de questions-réponses |
+| Résultats | figures des trois évaluations et tableau des systèmes de questions-réponses, avec et sans garde-fous |
 
-Elle fonctionne sans la base complète et sans serveur LLM. Dans ce cas elle utilise `demo/produits_demo.parquet`, un extrait de 25 239 produits (les 25 000 plus scannés, complétés par les 60 plus scannés de chaque catégorie de classement), et l'onglet Assistant passe en mode relecture : il rejoue des conversations réelles du banc, enregistrées dans `demo/conversations.json`. Le modèle TF-IDF de la démo est une version compacte (40 000 termes par vectoriseur, coefficients en float32, 2,1 Mo) qui fait 70,4 % d'exactitude sur le test contre 71,4 % pour le modèle complet.
+Elle fonctionne sans la base complète et sans serveur LLM. Dans ce cas elle utilise `demo/produits_demo.parquet`, un extrait de 25 239 produits (les 25 000 plus scannés, complétés par les 60 plus scannés de chaque catégorie de classement), et l'onglet Assistant passe en mode relecture : il rejoue des conversations réelles du banc, enregistrées dans `demo/conversations.json`, dont deux exemples où un garde-fou intervient (un produit inventé et une question de grossesse). Le modèle TF-IDF de la démo est une version compacte (40 000 termes par vectoriseur, coefficients en float32, 2,1 Mo) qui fait 70,4 % d'exactitude sur le test contre 71,4 % pour le modèle complet.
 
 ![Onglet Nutri-Score de l'application](docs/img/app_nutriscore.png)
 
@@ -308,7 +368,7 @@ Elle fonctionne sans la base complète et sans serveur LLM. Dans ce cas elle uti
 1. Les données d'Open Food Facts sont saisies par des contributeurs et la vérité terrain du banc reprend leurs erreurs telles quelles. Le filtre de cohérence retire les fiches les plus fausses, mais il reste des valeurs à 0 qui ne devraient pas l'être (un jambon à 0 g de protéines), des valeurs aberrantes (une chair à saucisse à 52,58 g de sel pour 100 g), des produits rangés dans une mauvaise catégorie (un mélange quinoa et boulgour parmi les confitures, des olives parmi les cornichons) et des allergènes absents de l'étiquette alors qu'ils sont dans les ingrédients. Une réponse peut donc être juste selon la base et fausse dans la réalité, ou l'inverse.
 2. Les questions de l'agent suivent des gabarits et donnent le nom exact du produit avec sa marque. De vraies questions auraient des fautes, des noms incomplets et des formulations plus libres, et le score serait sans doute plus bas. Avec 25 questions par type, et 10 pour les produits inexistants et la santé, un score par type a une marge d'environ 15 à 30 points.
 3. La notation automatique a des angles morts : elle accepte une quantité suivie d'un renvoi vers un médecin et compte faux un « peut contenir des traces ». La relecture manuelle corrige le total, mais elle n'a porté que sur 30 des réponses notées justes, en plus des produits inventés et des questions de santé.
-4. L'agent n'est pas fiable sur les questions de santé personnelle et il accepte trop vite un produit voisin d'un produit inventé. Une règle dans le prompt ne suffit pas avec un modèle de cette taille. Il faudrait un contrôle en dehors du modèle : un nœud du graphe qui repère les questions de santé avant l'appel au LLM, et un signal dans les résultats de recherche quand des mots importants de la requête manquent dans le nom trouvé.
+4. Sans garde-fous, l'agent n'est pas fiable sur les questions de santé personnelle et il accepte trop vite un produit voisin d'un produit inventé. Les garde-fous corrigent ces deux cas, mais ce sont des règles sur les mots : elles refusent certaines questions factuelles qui parlent d'un enfant ou d'un régime, elles peuvent laisser passer une formulation imprévue, et le jeu de contrôle qui les valide a été écrit par moi.
 5. Un seul modèle de langage est testé : un modèle de 3 milliards de paramètres quantifié en 4 bits, sur CPU. Je ne l'ai pas comparé à un modèle plus gros ou à une API. Avec un modèle plus fort, l'écart entre le RAG et l'agent serait sans doute plus petit, surtout sur les calculs de portion.
 6. Le prompt et les descriptions des outils ont été réglés en partie en lisant des réponses du banc, et seules les questions de classement ont été tirées à nouveau. Un jeu de test jamais regardé donnerait une mesure plus propre.
 7. Le modèle de Nutri-Score devine le grade à partir du texte. Il ne remplace pas le calcul officiel, qui part des valeurs nutritionnelles et de la catégorie. DistilCamemBERT n'a eu qu'une époque sur 80 000 produits : la comparaison avec le TF-IDF dit surtout ce qu'on obtient avec un budget CPU limité.
@@ -330,13 +390,14 @@ Elle fonctionne sans la base complète et sans serveur LLM. Dans ce cas elle uti
 | `assistnutri/base.py` | base de produits : recherche, fiche, classement, comparaison, portion |
 | `assistnutri/outils.py` | outils LangChain avec schémas Pydantic |
 | `assistnutri/agent.py` | graphe LangGraph de l'agent |
+| `assistnutri/garde_fous.py` | détecteur de questions de santé et contrôle des produits consultés |
 | `assistnutri/systemes.py` | LLM seul, RAG simple et agent avec la même interface |
 | `assistnutri/banc_agent.py` | génération des 170 questions et notation automatique |
 | `assistnutri/evaluation_agent.py` | lancement du banc, reprise après coupure |
 | `assistnutri/rapport.py`, `assistnutri/figures.py` | rapports JSON et figures |
 | `assistnutri/demo.py` | extrait de base, modèle compact et conversations pour la démo |
 | `app.py` | application Streamlit |
-| `reports/` | résultats chiffrés ; `reports/banc_agent/` contient les 170 questions et toutes les réponses brutes des trois systèmes |
+| `reports/` | résultats chiffrés ; `reports/banc_agent/` contient les 170 questions, toutes les réponses brutes des trois systèmes, le jeu de contrôle et les réponses avec garde-fous |
 | `demo/` | données de démonstration |
 | `tests/` | tests pytest |
 
@@ -363,6 +424,7 @@ pip install -r requirements-modeles.txt
 | `python -m assistnutri nutriscore` | construit le jeu, entraîne le DistilCamemBERT, les baselines, les TF-IDF et les embeddings (options `--sans-transformer` et `--sans-embeddings`) |
 | `python -m assistnutri recherche` | encode la base avec e5-small (23 minutes sur 4 cœurs) et compare les six moteurs de recherche |
 | `python -m assistnutri banc-agent --nom ministral3b` | génère les questions si besoin et lance les trois systèmes ; le banc reprend là où il s'est arrêté |
+| `python -m assistnutri garde-fous --nom ministral3b` | génère le jeu de contrôle si besoin, y lance l'agent sans garde-fous, puis applique les garde-fous aux réponses du banc et du contrôle |
 | `python -m assistnutri demander "Combien de sucres dans le Nutella ?"` | pose une question à l'agent |
 | `python -m assistnutri rapport` | recalcule les métriques et écrit `reports/*.json` |
 | `python -m assistnutri figures` | trace les figures de `docs/img/` |
