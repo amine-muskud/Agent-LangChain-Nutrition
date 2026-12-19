@@ -1,4 +1,4 @@
-# Assistant nutrition sur Open Food Facts
+# Agent LangGraph et LLM local sur Open Food Facts : Nutri-Score, recherche BM25 et RAG
 
 <p>
 <img alt="NLP" src="https://img.shields.io/badge/NLP-257DE0?style=flat-square">
